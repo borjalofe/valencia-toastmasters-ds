@@ -67,6 +67,8 @@ git config core.hooksPath .githooks
 
 pnpm only runs `prepare` when `pnpm install` actually changes the workspace, so an existing checkout that reports "Already up to date" may still need the command above.
 
+Outside a git work tree (a tarball, a Docker build context, a CI step before checkout) the `prepare` script skips the wiring, prints `[prepare] pre-commit hook not wired: not inside a git work tree` and exits 0, so an install there succeeds without a hook.
+
 The hook runs three steps in order and stops at the first failure, printing the step and the files that broke it:
 
 1. `pnpm exec biome check --staged` checks formatting and lint on the files selected by the git index. It reports and fails; it never rewrites files. Biome takes the paths from the index but reads their current on-disk content, so an edit made after staging is what gets checked; only files that were never staged stay out of this step.
