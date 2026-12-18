@@ -30,3 +30,4 @@ Exclusions: Playwright, Lighthouse and Docker run in CI (Playwright issue of thi
 - L1: user request verbatim: "implementa #3"
 - L2: user decision: implement M1-06 (issue #6) first and then #3. Issue #6 delivered in PR #100.
 - L3: branch `issue/3-githook-pre-commit` created stacked on `issue/6-vitest-harness` (326ab6f), because the hook's Vitest step needs the harness and its tests to reach exit 0. Trace declared for issue 3.
+- L4: native review review-4ffb3e9102d7d3d5 approved with non-blocking advisories. User chose to close docs and hook-message findings in the same PR: README wording (R2-003, R3-05, R4-unstaged-guarantee), single label per step (R2-001), hook comment (R2-002) and remediation message (R3-04, R4-fail-remediation-message). R3-01, R3-02, R3-03 and R4-no-step-timing stay as follow-ups. Re-verified hook exit 0 with clean staged files and exit 1 naming biome and the path with a formatter violation.

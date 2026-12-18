@@ -1,26 +1,25 @@
 #!/usr/bin/env bash
-# Versioned pre-commit hook. Install once with: git config core.hooksPath .githooks
+# Versioned pre-commit hook. The root package.json prepare script wires it with
+# `git config core.hooksPath .githooks`; see the README for details.
 set -euo pipefail
 
 fail() {
   printf '\n[pre-commit] FAILED at step %s.\n' "$1" >&2
-  printf '[pre-commit] Fix the files named above, stage them, and commit again.\n' >&2
+  printf '[pre-commit] Fix the reported problem above and commit again.\n' >&2
   exit 1
 }
 
-printf '[pre-commit] 1/3 biome: pnpm exec biome check --staged\n'
-if ! pnpm exec biome check --staged; then
-  fail "1/3 biome: pnpm exec biome check --staged"
-fi
+run_step() {
+  local label="$1"
+  shift
+  printf '\n[pre-commit] %s: %s\n' "$label" "$*"
+  if ! "$@"; then
+    fail "$label"
+  fi
+}
 
-printf '\n[pre-commit] 2/3 tsc: pnpm tsc --noEmit\n'
-if ! pnpm tsc --noEmit; then
-  fail "2/3 tsc: pnpm tsc --noEmit"
-fi
-
-printf '\n[pre-commit] 3/3 vitest: pnpm vitest run --typecheck\n'
-if ! pnpm vitest run --typecheck; then
-  fail "3/3 vitest: pnpm vitest run --typecheck"
-fi
+run_step "1/3 biome" pnpm exec biome check --staged
+run_step "2/3 tsc" pnpm tsc --noEmit
+run_step "3/3 vitest" pnpm vitest run --typecheck
 
 printf '\n[pre-commit] OK: biome, tsc and vitest passed.\n'
