@@ -81,19 +81,30 @@ function runHook(failPrefix = "") {
 }
 
 function runSourced(body: string) {
-  const script = [
-    "set -euo pipefail",
-    "eval \"$(sed -n -e '/^fail()/,/^}/p' -e '/^run_step()/,/^}/p' \"$HOOK_PATH\")\"",
-    body,
-  ].join("\n");
+  const script = ["set -euo pipefail", 'source "$HOOK_PATH"', body].join("\n");
   const result = spawnSync("bash", ["-c", script], {
     cwd: workDir,
     encoding: "utf8",
     timeout: 10_000,
-    env: { ...process.env, HOOK_PATH: hookPath },
+    env: {
+      ...process.env,
+      PATH: `${join(workDir, "bin")}:${process.env.PATH ?? ""}`,
+      HOOK_STUB_CALLS: callsFile,
+      HOOK_PATH: hookPath,
+    },
   });
   return { status: result.status, stdout: result.stdout, stderr: result.stderr };
 }
+
+test("fail() without any argument prints the banner instead of an unbound variable", () => {
+  const run = runSourced("fail");
+
+  expect(run.status).toBe(1);
+  expect(run.stdout).toBe("");
+  expect(run.stderr).toBe(
+    `\n[pre-commit] FAILED at step unknown.\n[pre-commit] ${GENERIC_GUIDANCE}\n`,
+  );
+});
 
 test("fail() without a guidance argument prints the generic line and exits 1", () => {
   const run = runSourced('fail "9/9 demo"');
@@ -114,18 +125,22 @@ test("run_step() with an empty guidance falls back to the generic line", () => {
   );
 });
 
-test("run_step() without a command prints the banner instead of a shift error", () => {
+test("run_step() without a command says so and prints the banner", () => {
+  const note = "[pre-commit] run_step needs a label, a guidance and a command.\n";
+
   const oneArg = runSourced('run_step "9/9 demo"');
   expect(oneArg.status).toBe(1);
   expect(oneArg.stdout).toBe("");
   expect(oneArg.stderr).toBe(
-    `\n[pre-commit] FAILED at step 9/9 demo.\n[pre-commit] ${GENERIC_GUIDANCE}\n`,
+    `${note}\n[pre-commit] FAILED at step 9/9 demo.\n[pre-commit] ${GENERIC_GUIDANCE}\n`,
   );
 
   const twoArgs = runSourced('run_step "9/9 demo" "pnpm lint"');
   expect(twoArgs.status).toBe(1);
   expect(twoArgs.stdout).toBe("");
-  expect(twoArgs.stderr).toBe("\n[pre-commit] FAILED at step 9/9 demo.\n[pre-commit] pnpm lint\n");
+  expect(twoArgs.stderr).toBe(
+    `${note}\n[pre-commit] FAILED at step 9/9 demo.\n[pre-commit] pnpm lint\n`,
+  );
 });
 
 test("a passing tree prints the three banners and the OK line and exits 0", () => {
