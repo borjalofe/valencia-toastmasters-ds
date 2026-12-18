@@ -14,6 +14,12 @@ toolbar.
 The Accessibility panel runs axe-core with the `wcag2a`, `wcag2aa`, `wcag21a` and
 `wcag21aa` tags and is configured to fail the story on a violation.
 
+No story exists yet, so this contract has no automated enforcement: `pnpm storybook
+build` proves the configuration compiles but runs no axe check. The first story added
+must be checked in the Accessibility panel, and wiring the a11y checks into CI needs a
+story to run against and a browser test runner, which belongs with the stories and the
+Playwright-against-Storybook issue rather than with this configuration.
+
 ## Control contract
 
 This contract is for the people who review a component in Storybook without reading

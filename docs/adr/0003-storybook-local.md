@@ -32,5 +32,5 @@ The framework is `@storybook/nextjs-vite` (11.0.7) with `@storybook/addon-a11y` 
 
 - Every story in `packages/ui/src` is rendered inside a themed container, so a story written against the tokens sees `--background`, `--foreground` and every other semantic token in both themes.
 - `storybook build` is part of CI, so a broken import, a missing Tailwind rule or a bad `main.ts` fails a pull request; nothing is published, and no repository secret is needed for it.
-- Zero stories exist until the component issues land; the build still succeeds with an empty index, so the first story added in M1 must be checked in the Accessibility panel rather than assumed to pass.
+- Zero stories exist until the component issues land; the build still succeeds with an empty index, so the first story added in M1 must be checked in the Accessibility panel rather than assumed to pass. The a11y contract therefore has no automated enforcement in CI yet: enforcing it needs a story and a browser test runner, so it arrives with the stories and the Playwright-against-Storybook issue, not with this configuration.
 - Tailwind v4, its Vite plugin and the `shadcn` CLI package are dependencies of the Storybook app only; neither `apps/web` nor `packages/ui` takes them yet.
