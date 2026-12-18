@@ -27,7 +27,7 @@ Run the test suite:
 pnpm test
 ```
 
-Root `pnpm test` runs the Vitest projects defined in `packages/ui/vitest.config.ts` through the root `vitest.config.ts`. The `unit` project uses jsdom with Testing Library, jest-dom, user-event, vitest-axe and MSW; the `typecheck` project runs the `*.test-d.ts` type tests.
+Root `pnpm test` runs the Vitest projects defined in `packages/ui/vitest.config.ts` and `tests/vitest.config.ts` through the root `vitest.config.ts`. The `unit` project uses jsdom with Testing Library, jest-dom, user-event, vitest-axe and MSW; the `typecheck` project runs the `*.test-d.ts` type tests. The `hook` project runs `tests/hook/pre-commit.test.ts`, which drives `.githooks/pre-commit` with a stub `pnpm` and pins the banner, the remediation line and the exit code of every step.
 
 Run the UI harness directly, including coverage or the typecheck project:
 
