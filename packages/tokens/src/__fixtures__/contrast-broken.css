@@ -1,0 +1,7 @@
+/* Negative fixture for packages/tokens/src/tokens.test.ts.
+   Same shape as packages/tokens/tokens.css, with --foreground washed out so
+   --foreground on --background scores 2.85:1 instead of clearing 4.5:1. */
+:root {
+  --background: #ffffff;
+  --foreground: #999999;
+}

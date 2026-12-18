@@ -29,6 +29,14 @@ pnpm test
 
 Root `pnpm test` runs the Vitest projects defined in `packages/ui/vitest.config.ts` and `tests/vitest.config.ts` through the root `vitest.config.ts`. The `unit` project uses jsdom with Testing Library, jest-dom, user-event, vitest-axe and MSW; the `typecheck` project runs the `*.test-d.ts` type tests. The `hook` project runs `tests/hook/pre-commit.test.ts`, which drives `.githooks/pre-commit` with a stub `pnpm` and pins the banner, the remediation line and the exit code of every step.
 
+Run the token audit (WCAG 2.1 contrast of `packages/tokens/tokens.css`, ported from `scripts/verify_tokens.py` in the archive repository):
+
+```bash
+pnpm vitest run packages/tokens/src/tokens.test.ts
+```
+
+The `tokens` Vitest project runs `packages/tokens/src/**/*.test.ts` in a Node environment. Its 71 named contrast checks cover the light text and non-text pairs, the dark pairs, the forbidden white-on-strong-gold pair in both themes and the documented decorative border exception; `EXPECTED_CHECKS = 71` fails the suite if a check is dropped. The negative fixture `packages/tokens/src/__fixtures__/contrast-broken.css` proves the assertion reports the computed ratio and the threshold.
+
 Run the UI harness directly, including coverage or the typecheck project:
 
 ```bash
