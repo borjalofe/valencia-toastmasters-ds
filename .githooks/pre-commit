@@ -5,9 +5,27 @@ set -euo pipefail
 
 fail() {
   local guidance="${2:-}"
-  printf '\n[pre-commit] FAILED at step %s.\n' "${1:-unknown}" >&2
+  local after=""
+  if [ -n "${3:-}" ]; then
+    after=" after $3"
+  fi
+  printf '\n[pre-commit] FAILED at step %s%s.\n' "${1:-unknown}" "$after" >&2
   printf '[pre-commit] %s\n' "${guidance:-Fix the reported problem, stage the fix with git add, and commit again.}" >&2
   exit 1
+}
+
+# Microsecond timestamp; bash older than 5 has no EPOCHREALTIME and falls back to SECONDS.
+now_us() {
+  if [ -n "${EPOCHREALTIME:-}" ]; then
+    printf '%s' "${EPOCHREALTIME//[.,]/}"
+  else
+    printf '%s' "$((SECONDS * 1000000))"
+  fi
+}
+
+format_duration() {
+  local ms=$((($2 - $1) / 1000))
+  printf '%d.%02ds' "$((ms / 1000))" "$(((ms % 1000) / 10))"
 }
 
 run_step() {
@@ -21,9 +39,12 @@ run_step() {
   printf '\n[pre-commit] %s:' "$label"
   printf ' %q' "$@"
   printf '\n'
+  local started
+  started="$(now_us)"
   if ! "$@"; then
-    fail "$label" "$guidance"
+    fail "$label" "$guidance" "$(format_duration "$started" "$(now_us)")"
   fi
+  printf '[pre-commit] %s done in %s\n' "$label" "$(format_duration "$started" "$(now_us)")"
 }
 
 # Sourcing the hook loads the functions above without running the steps.

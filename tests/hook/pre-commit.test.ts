@@ -30,7 +30,18 @@ const OK_LINE = "\n[pre-commit] OK: biome, tsc and vitest passed.\n";
 
 const GENERIC_GUIDANCE = "Fix the reported problem, stage the fix with git add, and commit again.";
 
+const DURATION = String.raw`\d+\.\d{2}s`;
+
+const escapeRegex = (literal: string) => literal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const banner = (label: string, command: string) => `\n[pre-commit] ${label}: ${command}\n`;
+
+const doneLine = (label: string) => `${escapeRegex(`[pre-commit] ${label} done in `)}${DURATION}\n`;
+
+const failure = (label: string, reason: string) =>
+  new RegExp(
+    `^\\n\\[pre-commit\\] FAILED at step ${escapeRegex(label)} after ${DURATION}\\.\\n\\[pre-commit\\] ${escapeRegex(reason)}\\n$`,
+  );
 
 let workDir = "";
 let callsFile = "";
@@ -120,9 +131,7 @@ test("run_step() with an empty guidance falls back to the generic line", () => {
   const run = runSourced('run_step "9/9 demo" "" false');
 
   expect(run.status).toBe(1);
-  expect(run.stderr).toBe(
-    `\n[pre-commit] FAILED at step 9/9 demo.\n[pre-commit] ${GENERIC_GUIDANCE}\n`,
-  );
+  expect(run.stderr).toMatch(failure("9/9 demo", GENERIC_GUIDANCE));
 });
 
 test("run_step() without a command says so and prints the banner", () => {
@@ -143,30 +152,35 @@ test("run_step() without a command says so and prints the banner", () => {
   );
 });
 
-test("a passing tree prints the three banners and the OK line and exits 0", () => {
+test("a passing tree prints the three banners, their durations and the OK line, and exits 0", () => {
   const run = runHook();
 
   expect(run.status).toBe(0);
-  expect(run.stdout).toBe(
-    `${STEPS.map((step) => banner(step.label, step.command)).join("")}${OK_LINE}`,
+  const expected = new RegExp(
+    `^${STEPS.map((step) => `${escapeRegex(banner(step.label, step.command))}${doneLine(step.label)}`).join("")}${escapeRegex(OK_LINE)}$`,
   );
+  expect(run.stdout).toMatch(expected);
   expect(run.stderr).toBe("");
   expect(run.calls).toEqual(STEPS.map((step) => step.command));
 });
 
 for (const [index, failing] of STEPS.entries()) {
-  test(`a failure at ${failing.label} prints its remediation line and exits 1`, () => {
+  test(`a failure at ${failing.label} prints its duration and remediation line and exits 1`, () => {
     const run = runHook(failing.command.replace(/^pnpm /, ""));
 
     expect(run.status).toBe(1);
-    expect(run.stdout).toBe(
-      STEPS.slice(0, index + 1)
-        .map((step) => banner(step.label, step.command))
-        .join(""),
+    expect(run.stdout).toMatch(
+      new RegExp(
+        `^${STEPS.slice(0, index + 1)
+          .map((step, at) =>
+            at === index
+              ? escapeRegex(banner(step.label, step.command))
+              : `${escapeRegex(banner(step.label, step.command))}${doneLine(step.label)}`,
+          )
+          .join("")}$`,
+      ),
     );
-    expect(run.stderr).toBe(
-      `\n[pre-commit] FAILED at step ${failing.label}.\n[pre-commit] ${failing.guidance}\n`,
-    );
+    expect(run.stderr).toMatch(failure(failing.label, failing.guidance));
     expect(run.calls).toEqual(STEPS.slice(0, index + 1).map((step) => step.command));
   });
 }
