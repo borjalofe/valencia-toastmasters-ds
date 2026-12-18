@@ -4,14 +4,15 @@
 set -euo pipefail
 
 fail() {
+  local guidance="${2:-}"
   printf '\n[pre-commit] FAILED at step %s.\n' "$1" >&2
-  printf '[pre-commit] %s\n' "$2" >&2
+  printf '[pre-commit] %s\n' "${guidance:-Fix the reported problem, stage the fix with git add, and commit again.}" >&2
   exit 1
 }
 
 run_step() {
   local label="$1"
-  local guidance="$2"
+  local guidance="${2:-}"
   shift 2
   printf '\n[pre-commit] %s:' "$label"
   printf ' %q' "$@"

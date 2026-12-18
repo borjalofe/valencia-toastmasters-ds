@@ -28,6 +28,8 @@ const STEPS = [
 
 const OK_LINE = "\n[pre-commit] OK: biome, tsc and vitest passed.\n";
 
+const GENERIC_GUIDANCE = "Fix the reported problem, stage the fix with git add, and commit again.";
+
 const banner = (label: string, command: string) => `\n[pre-commit] ${label}: ${command}\n`;
 
 let workDir = "";
@@ -77,6 +79,40 @@ function runHook(failPrefix = "") {
     .filter((line) => line.length > 0);
   return { status: result.status, stdout: result.stdout, stderr: result.stderr, calls };
 }
+
+function runSourced(body: string) {
+  const script = [
+    "set -euo pipefail",
+    "eval \"$(sed -n -e '/^fail()/,/^}/p' -e '/^run_step()/,/^}/p' \"$HOOK_PATH\")\"",
+    body,
+  ].join("\n");
+  const result = spawnSync("bash", ["-c", script], {
+    cwd: workDir,
+    encoding: "utf8",
+    timeout: 10_000,
+    env: { ...process.env, HOOK_PATH: hookPath },
+  });
+  return { status: result.status, stdout: result.stdout, stderr: result.stderr };
+}
+
+test("fail() without a guidance argument prints the generic line and exits 1", () => {
+  const run = runSourced('fail "9/9 demo"');
+
+  expect(run.status).toBe(1);
+  expect(run.stdout).toBe("");
+  expect(run.stderr).toBe(
+    `\n[pre-commit] FAILED at step 9/9 demo.\n[pre-commit] ${GENERIC_GUIDANCE}\n`,
+  );
+});
+
+test("run_step() with an empty guidance falls back to the generic line", () => {
+  const run = runSourced('run_step "9/9 demo" "" false');
+
+  expect(run.status).toBe(1);
+  expect(run.stderr).toBe(
+    `\n[pre-commit] FAILED at step 9/9 demo.\n[pre-commit] ${GENERIC_GUIDANCE}\n`,
+  );
+});
 
 test("a passing tree prints the three banners and the OK line and exits 0", () => {
   const run = runHook();
