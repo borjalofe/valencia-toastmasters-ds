@@ -1,17 +1,95 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
-	"vcs": {
-		"enabled": true,
-		"clientKind": "git",
-		"useIgnoreFile": true
-	},
-	"files": {
-		"includes": [
-			"**",
-			"!**/.next",
-			"!**/storybook-static",
-			"!**/playwright-report",
-			"!pnpm-lock.yaml"
-		]
-	}
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/.next",
+      "!**/storybook-static",
+      "!**/playwright-report",
+      "!tests/playwright/__snapshots__/**/*.yml",
+      "!tests/playwright/__snapshots__/**/*.png",
+      "!pnpm-lock.yaml"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "plugins": [
+    "biome-security/presets/recommended",
+    "biome-quality/noEqualsInForTermination",
+    "biome-quality/preferPromiseShorthand",
+    "biome-quality/noUselessPromiseResolveReject",
+    "biome-quality/noDuplicateModuleImports",
+    "biome-quality/noAbsoluteImportPath",
+    "biome-quality/noWebpackLoaderSyntax",
+    "biome-quality/noEmptyNamedBlocks",
+    "biome-quality/noUndefinedAssignment",
+    "biome-quality/noCodeAfterDone",
+    "biome-quality/paramNames",
+    "biome-quality/noDuplicateLogicalOperands",
+    "biome-quality/noImpossibleLengthComparison",
+    "biome-quality/noObjectAsDefaultParameter",
+    "biome-quality/preferThenCatch",
+    "biome-quality/noArrayFillWithReferenceType",
+    "biome-quality/noUrlInSearchParams",
+    "biome-quality/noNonExistentOperator",
+    "biome-quality/noLiteralCall",
+    "biome-quality/noSameArgumentAssert",
+    "biome-quality/noNewStatics",
+    "biome-quality/validParams",
+    "biome-quality/noNonNullAssertedNullishCoalescing",
+    "biome-quality/requireChildProcessTimeout",
+    "biome-quality/preferNumberCoercion",
+    "biome-quality/noArrayReverse"
+  ],
+  "overrides": [
+    {
+      "includes": ["packages/ui/src/components/*.stories.tsx"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedFunctionParameters": "off",
+            "noUnusedVariables": {
+              "level": "on",
+              "options": {
+                "ignore": {
+                  "variable": ["args"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.test.ts", "**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noExplicitAny": "off"
+          }
+        }
+      }
+    }
+  ]
 }
