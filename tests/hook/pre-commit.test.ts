@@ -114,6 +114,20 @@ test("run_step() with an empty guidance falls back to the generic line", () => {
   );
 });
 
+test("run_step() without a command prints the banner instead of a shift error", () => {
+  const oneArg = runSourced('run_step "9/9 demo"');
+  expect(oneArg.status).toBe(1);
+  expect(oneArg.stdout).toBe("");
+  expect(oneArg.stderr).toBe(
+    `\n[pre-commit] FAILED at step 9/9 demo.\n[pre-commit] ${GENERIC_GUIDANCE}\n`,
+  );
+
+  const twoArgs = runSourced('run_step "9/9 demo" "pnpm lint"');
+  expect(twoArgs.status).toBe(1);
+  expect(twoArgs.stdout).toBe("");
+  expect(twoArgs.stderr).toBe("\n[pre-commit] FAILED at step 9/9 demo.\n[pre-commit] pnpm lint\n");
+});
+
 test("a passing tree prints the three banners and the OK line and exits 0", () => {
   const run = runHook();
 

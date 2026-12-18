@@ -11,6 +11,9 @@ fail() {
 }
 
 run_step() {
+  if [ "$#" -lt 3 ]; then
+    fail "${1:-run_step}" "${2:-}"
+  fi
   local label="$1"
   local guidance="${2:-}"
   shift 2
