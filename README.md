@@ -59,7 +59,7 @@ pnpm --filter web build
 
 ## Githook pre-commit
 
-The repository ships a versioned pre-commit hook in `.githooks/pre-commit`. The root `prepare` script runs `git config core.hooksPath .githooks` on `pnpm install`, so a fresh clone wires the hook without extra setup. To wire it by hand:
+The repository ships a versioned pre-commit hook in `.githooks/pre-commit`. In a git work tree the root `prepare` script runs `git config core.hooksPath .githooks` on `pnpm install`, so a fresh clone wires the hook without extra setup. To wire it by hand:
 
 ```bash
 git config core.hooksPath .githooks
