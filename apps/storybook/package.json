@@ -4,10 +4,27 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "storybook": "echo \"Storybook setup lands in M1-07\""
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build",
+    "storybook": "sh -c 'case \"$1\" in build) storybook build ;; *) storybook dev -p 6006 ;; esac' --"
   },
   "dependencies": {
     "@vtm/tokens": "workspace:*",
     "@vtm/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "11.0.7",
+    "@storybook/addon-docs": "11.0.7",
+    "@storybook/nextjs-vite": "11.0.7",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shadcn": "^4.24.1",
+    "storybook": "11.0.7",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.3.8"
   }
 }
