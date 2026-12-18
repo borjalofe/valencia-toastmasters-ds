@@ -75,6 +75,8 @@ The hook runs three steps in order and stops at the first failure, printing the 
 
 Steps 2 and 3 read the whole working tree, so an unstaged edit with a type error or a failing test also stops the hook and shows up in its output.
 
+A commit that only changes `.githooks/pre-commit` cannot pass step 1 as written. Biome has no parser for an extensionless shell script, so `biome check --staged` gets a path it ignores and exits 1 with "No files were processed in the specified paths". Either stage a file Biome handles (a markdown doc counts), or run the three commands by hand and commit with `git commit --no-verify`.
+
 Playwright, Lighthouse and Docker stay in CI: they need browsers and containers, they take minutes, and the hook has to stay fast enough to run on every commit.
 
 ## Layout
