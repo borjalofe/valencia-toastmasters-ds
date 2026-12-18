@@ -69,13 +69,13 @@ pnpm only runs `prepare` when `pnpm install` actually changes the workspace, so 
 
 Outside a git work tree (a tarball, a Docker build context, a CI step before checkout) the `prepare` script skips the wiring, prints `[prepare] pre-commit hook not wired: not inside a git work tree` and exits 0, so an install there succeeds without a hook.
 
-The hook runs three steps in order and stops at the first failure, printing the step and the files that broke it:
+The hook checks first that every tracked file matches its staged copy, then runs three steps in order and stops at the first failure, printing the step and the files that broke it. When `git diff --name-only` lists a tracked file, the hook prints the paths and fails at step `preflight` without running any step, so the checks never validate content the commit does not carry.
 
 1. `pnpm exec biome check --staged` checks formatting and lint on the files selected by the git index. It reports and fails; it never rewrites files. Biome takes the paths from the index but reads their current on-disk content, so an edit made after staging is what gets checked; only files that were never staged stay out of this step.
 2. `pnpm tsc --noEmit` typechecks the whole workspace from the working tree, because a type error can cross package boundaries.
 3. `pnpm vitest run --typecheck` runs the unit and type tests from the working tree.
 
-Steps 2 and 3 read the whole working tree, so an unstaged edit with a type error or a failing test also stops the hook and shows up in its output.
+Steps 2 and 3 read the whole working tree; the `preflight` check is what makes that equal to the commit for every tracked file, so a fix counts only once it is staged. `git add` fixes the mismatch; `git stash --keep-index` keeps the staged part and stashes the rest (a plain `git stash` removes the staged changes too). Two cases stay outside the guarantee: untracked files, which `tsc` and `vitest` read and the hook does not refuse, and tracked files marked `assume-unchanged` or `skip-worktree`, which `git diff` skips. If `git diff` itself fails, the hook fails at `preflight` with the git error instead of assuming the tree is clean. The reasoning and the rejected alternatives are in `docs/adr/0002-pre-commit-scope.md`.
 
 Every step prints its own duration when it finishes, so a slow commit shows which step paid for it: each passing step adds a `[pre-commit] 2/3 tsc done in 0.42s` line, and the failure line carries the duration of the step that broke: `[pre-commit] FAILED at step 2/3 tsc after 0.42s.`
 
