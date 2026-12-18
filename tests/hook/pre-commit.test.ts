@@ -1,0 +1,107 @@
+import { spawnSync } from "node:child_process";
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterEach, beforeEach, expect, test } from "vitest";
+
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const hookPath = join(repoRoot, ".githooks", "pre-commit");
+
+const STEPS = [
+  {
+    label: "1/3 biome",
+    command: "pnpm exec biome check --staged",
+    guidance: "Fix the reported problems, stage the fixed files with git add, and commit again.",
+  },
+  {
+    label: "2/3 tsc",
+    command: "pnpm tsc --noEmit",
+    guidance: "Fix the reported type errors, stage the fix with git add, and commit again.",
+  },
+  {
+    label: "3/3 vitest",
+    command: "pnpm vitest run --typecheck",
+    guidance: "Fix the reported failures, stage the fix with git add, and commit again.",
+  },
+];
+
+const OK_LINE = "\n[pre-commit] OK: biome, tsc and vitest passed.\n";
+
+const banner = (label: string, command: string) => `\n[pre-commit] ${label}: ${command}\n`;
+
+let workDir = "";
+let callsFile = "";
+
+beforeEach(() => {
+  workDir = mkdtempSync(join(tmpdir(), "hook-test-"));
+  callsFile = join(workDir, "pnpm-calls.log");
+  writeFileSync(callsFile, "");
+
+  const binDir = join(workDir, "bin");
+  mkdirSync(binDir);
+  const stub = join(binDir, "pnpm");
+  writeFileSync(
+    stub,
+    [
+      "#!/usr/bin/env bash",
+      'printf "pnpm %s\\n" "$*" >> "$HOOK_STUB_CALLS"',
+      'case "$*" in',
+      '  "$' + '{HOOK_STUB_FAIL_PREFIX:-__never__}"*) exit 1 ;;',
+      "esac",
+      "exit 0",
+      "",
+    ].join("\n"),
+  );
+  chmodSync(stub, 0o755);
+});
+
+afterEach(() => {
+  rmSync(workDir, { recursive: true, force: true });
+});
+
+function runHook(failPrefix = "") {
+  const result = spawnSync("bash", [hookPath], {
+    cwd: workDir,
+    encoding: "utf8",
+    timeout: 10_000,
+    env: {
+      ...process.env,
+      PATH: `${join(workDir, "bin")}:${process.env.PATH ?? ""}`,
+      HOOK_STUB_CALLS: callsFile,
+      HOOK_STUB_FAIL_PREFIX: failPrefix,
+    },
+  });
+  const calls = readFileSync(callsFile, "utf8")
+    .split("\n")
+    .filter((line) => line.length > 0);
+  return { status: result.status, stdout: result.stdout, stderr: result.stderr, calls };
+}
+
+test("a passing tree prints the three banners and the OK line and exits 0", () => {
+  const run = runHook();
+
+  expect(run.status).toBe(0);
+  expect(run.stdout).toBe(
+    `${STEPS.map((step) => banner(step.label, step.command)).join("")}${OK_LINE}`,
+  );
+  expect(run.stderr).toBe("");
+  expect(run.calls).toEqual(STEPS.map((step) => step.command));
+});
+
+for (const [index, failing] of STEPS.entries()) {
+  test(`a failure at ${failing.label} prints its remediation line and exits 1`, () => {
+    const run = runHook(failing.command.replace(/^pnpm /, ""));
+
+    expect(run.status).toBe(1);
+    expect(run.stdout).toBe(
+      STEPS.slice(0, index + 1)
+        .map((step) => banner(step.label, step.command))
+        .join(""),
+    );
+    expect(run.stderr).toBe(
+      `\n[pre-commit] FAILED at step ${failing.label}.\n[pre-commit] ${failing.guidance}\n`,
+    );
+    expect(run.calls).toEqual(STEPS.slice(0, index + 1).map((step) => step.command));
+  });
+}
