@@ -57,6 +57,22 @@ Build the web app:
 pnpm --filter web build
 ```
 
+## Tokens
+
+`@vtm/tokens` ships two stylesheets:
+
+- `@vtm/tokens/tokens.css` is a literal copy of `preset/tokens.css` from the archive repository `valencia-toastmasters-design-system`: brand layer, semantic `:root` and `.dark` layers, its own `@theme inline` bridge and the `@layer base` rules. Copy it again instead of editing it, and check it with `diff packages/tokens/tokens.css ../valencia-toastmasters-design-system/preset/tokens.css`.
+- `@vtm/tokens/theme.css` is an `@theme inline` block with the color, radius and font mappings (`--color-*`, `--radius-*`, `--font-*`), kept by hand from `tokens.css`. A token added to `tokens.css` needs its mapping line there.
+
+An app imports them through the package name:
+
+```css
+@import "@vtm/tokens/tokens.css";
+@import "@vtm/tokens/theme.css";
+```
+
+`tokens.css` already carries a Tailwind import and its own bridge, so loading both repeats the color, radius and font mappings; Tailwind v4 merges identical `@theme inline` declarations. `biome.json` sets `css.parser.tailwindDirectives` so Biome parses `@theme`, `@custom-variant` and `@apply`. The provenance, the reason for the literal copy and the duplication are in `docs/adr/0004-procedencia-tokens.md`.
+
 ## Githook pre-commit
 
 The repository ships a versioned pre-commit hook in `.githooks/pre-commit`. In a git work tree the root `prepare` script runs `git config core.hooksPath .githooks` on `pnpm install`, so a fresh clone wires the hook without extra setup. To wire it by hand:
