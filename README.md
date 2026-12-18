@@ -21,6 +21,8 @@ Run the documentation app:
 pnpm storybook
 ```
 
+Storybook serves on http://localhost:6006 from `apps/storybook` and runs only locally. `pnpm storybook build` writes the static build to `apps/storybook/storybook-static`, which is gitignored and never published; CI builds it to prove the configuration compiles. The `Tema` toolbar switches every story between `claro` and `oscuro`, and the Accessibility panel runs axe-core with the WCAG A and AA tags. The control contract for reviewers and the addon decision are in `docs/storybook.md` and `docs/adr/0003-storybook-local.md`.
+
 Run the test suite:
 
 ```bash
@@ -111,7 +113,7 @@ Playwright, Lighthouse and Docker stay in CI: they need browsers and containers,
 
 - `packages/tokens`: design tokens (`@vtm/tokens`).
 - `packages/ui`: UI components (`@vtm/ui`).
-- `apps/storybook`: component documentation (Storybook arrives in M1-07).
+- `apps/storybook`: local Storybook with the Next.js Vite framework, addon-a11y and addon-docs; stories live in `packages/ui/src`.
 - `apps/web`: Next.js App Router site.
 
 Packages are workspace-internal only; nothing is published to npm. See `docs/adr/0001-estructura-monorepo.md`.
