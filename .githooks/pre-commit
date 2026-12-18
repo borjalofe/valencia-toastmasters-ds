@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
-# Versioned pre-commit hook. The root package.json prepare script wires it with
-# `git config core.hooksPath .githooks`; see the README for details.
+# Versioned pre-commit hook. The root package.json `prepare` script wires it;
+# to wire it by hand run: git config core.hooksPath .githooks
 set -euo pipefail
 
 fail() {
   printf '\n[pre-commit] FAILED at step %s.\n' "$1" >&2
-  printf '[pre-commit] Fix the reported problem above and commit again.\n' >&2
+  printf '[pre-commit] Fix the reported problem above, stage the fix with git add, and commit again.\n' >&2
   exit 1
 }
 
 run_step() {
   local label="$1"
   shift
-  printf '\n[pre-commit] %s: %s\n' "$label" "$*"
+  printf '\n[pre-commit] %s:' "$label"
+  printf ' %q' "$@"
+  printf '\n'
   if ! "$@"; then
     fail "$label"
   fi

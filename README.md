@@ -69,11 +69,11 @@ pnpm only runs `prepare` when `pnpm install` actually changes the workspace, so 
 
 The hook runs three steps in order and stops at the first failure, printing the step and the files that broke it:
 
-1. `pnpm exec biome check --staged` checks formatting and lint on the files in the git index. It reports and fails; it never rewrites files, and unstaged changes are not analyzed by this step.
+1. `pnpm exec biome check --staged` checks formatting and lint on the files selected by the git index. It reports and fails; it never rewrites files. Biome takes the paths from the index but reads their current on-disk content, so an edit made after staging is what gets checked; only files that were never staged stay out of this step.
 2. `pnpm tsc --noEmit` typechecks the whole workspace from the working tree, because a type error can cross package boundaries.
 3. `pnpm vitest run --typecheck` runs the unit and type tests from the working tree.
 
-Steps 2 and 3 read the working tree, not the index, so an unstaged edit with a type error or a failing test still stops the hook and shows up in its output.
+Steps 2 and 3 read the whole working tree, so an unstaged edit with a type error or a failing test also stops the hook and shows up in its output.
 
 Playwright, Lighthouse and Docker stay in CI: they need browsers and containers, they take minutes, and the hook has to stay fast enough to run on every commit.
 
