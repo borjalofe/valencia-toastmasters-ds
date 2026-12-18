@@ -13,9 +13,9 @@ Git records the index, not the working tree. So the hook can pass on content the
 
 The hook refuses to run until every tracked file in the working tree matches the index.
 
-`check_clean_index()` runs before step 1 and inspects `git diff --name-only`, the tracked files where the working tree differs from the index. When the list is not empty the hook prints each path, fails at step `preflight` and exits 1 without running Biome, `tsc` or Vitest. The developer stages the change with `git add` or stashes it, and commits again. On a clean tree the index and the working tree are the same content for every tracked file, so the three checks validate exactly what the commit records, and steps 2 and 3 stay as they are: whole-tree `tsc --noEmit` and `vitest run --typecheck`.
+`check_clean_index()` runs before step 1 and inspects `git diff --name-only`, the tracked files where the working tree differs from the index. When the list is not empty the hook prints each path, fails at step `preflight` and exits 1 without running Biome, `tsc` or Vitest. The developer stages the change with `git add` or keeps the index and stashes the rest with `git stash --keep-index`, then commits again. A plain `git stash` would also remove the staged changes and leave nothing to commit. When `git diff --name-only` exits non-zero the hook fails at `preflight` with the git error instead of reading the empty output as a clean tree. On a clean tree the index and the working tree are the same content for every tracked file, so the three checks validate exactly what the commit records, and steps 2 and 3 stay as they are: whole-tree `tsc --noEmit` and `vitest run --typecheck`.
 
-Untracked files stay outside this guarantee. `tsc` and `vitest` read them, so an untracked source file can still fail or pass a commit that does not include it; the hook does not refuse untracked files, because a scratch note in the repository root would block every commit.
+Two cases stay outside this guarantee. Untracked files are read by `tsc` and `vitest`, so an untracked source file can still fail or pass a commit that does not include it; the hook does not refuse untracked files, because a scratch note in the repository root would block every commit. Tracked files marked `assume-unchanged` or `skip-worktree` are skipped by `git diff`, so their index copy is validated while a different working-tree copy is neither reported nor committed.
 
 ## Rejected alternatives
 
@@ -25,7 +25,7 @@ Untracked files stay outside this guarantee. `tsc` and `vitest` read them, so an
 
 ## Consequences
 
-- `git commit` with unstaged changes in tracked files now fails at `preflight`. That covers a common habit (staging part of a file and committing), and the fix is one `git add` or `git stash`.
+- `git commit` with unstaged changes in tracked files now fails at `preflight`. That covers a common habit (staging part of a file and committing), and the fix is one `git add` or `git stash --keep-index`.
 - The `[pre-commit]` failure line for this case prints `FAILED at step preflight.` with no duration, because no command ran.
 - A commit created with `--no-verify` or from a tool that bypasses hooks keeps none of these properties.
 - The guarantee couples the hook to git: outside a git work tree the hook cannot run, which matches `prepare`, where the wiring already skips itself.

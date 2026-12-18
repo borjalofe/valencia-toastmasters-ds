@@ -75,7 +75,7 @@ The hook checks first that every tracked file matches its staged copy, then runs
 2. `pnpm tsc --noEmit` typechecks the whole workspace from the working tree, because a type error can cross package boundaries.
 3. `pnpm vitest run --typecheck` runs the unit and type tests from the working tree.
 
-Steps 2 and 3 read the whole working tree; the `preflight` check is what makes that equal to the commit for every tracked file, so a fix counts only once it is staged. Untracked files fall outside that guarantee: `tsc` and `vitest` read them and the hook does not refuse them. The reasoning and the rejected alternatives are in `docs/adr/0002-pre-commit-scope.md`.
+Steps 2 and 3 read the whole working tree; the `preflight` check is what makes that equal to the commit for every tracked file, so a fix counts only once it is staged. `git add` fixes the mismatch; `git stash --keep-index` keeps the staged part and stashes the rest (a plain `git stash` removes the staged changes too). Two cases stay outside the guarantee: untracked files, which `tsc` and `vitest` read and the hook does not refuse, and tracked files marked `assume-unchanged` or `skip-worktree`, which `git diff` skips. If `git diff` itself fails, the hook fails at `preflight` with the git error instead of assuming the tree is clean. The reasoning and the rejected alternatives are in `docs/adr/0002-pre-commit-scope.md`.
 
 Every step prints its own duration when it finishes, so a slow commit shows which step paid for it: each passing step adds a `[pre-commit] 2/3 tsc done in 0.42s` line, and the failure line carries the duration of the step that broke: `[pre-commit] FAILED at step 2/3 tsc after 0.42s.`
 

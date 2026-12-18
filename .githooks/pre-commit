@@ -51,11 +51,13 @@ run_step() {
 # where a tracked file differs from what the commit would carry.
 check_clean_index() {
   local unstaged
-  unstaged="$(git diff --name-only)"
+  if ! unstaged="$(git diff --name-only)"; then
+    fail "preflight" "git diff failed, so the hook cannot tell the working tree from the index. Fix the reported git error, then commit again."
+  fi
   if [ -n "$unstaged" ]; then
     printf '[pre-commit] These tracked files have changes that are not staged:\n' >&2
     printf '%s\n' "$unstaged" | sed 's/^/[pre-commit]   /' >&2
-    fail "preflight" "Stage the changes with git add or stash them so the hook checks what the commit records, then commit again."
+    fail "preflight" "Stage the changes with git add or stash them with git stash --keep-index so the hook checks what the commit records, then commit again."
   fi
 }
 
