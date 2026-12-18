@@ -25,10 +25,10 @@ run_step "1/3 biome" \
   "Fix the reported problems, stage the fixed files with git add, and commit again." \
   pnpm exec biome check --staged
 run_step "2/3 tsc" \
-  "Fix the reported type errors in the working tree and commit again." \
+  "Fix the reported type errors, stage the fix with git add, and commit again." \
   pnpm tsc --noEmit
 run_step "3/3 vitest" \
-  "Fix the reported failures in the working tree and commit again." \
+  "Fix the reported failures, stage the fix with git add, and commit again." \
   pnpm vitest run --typecheck
 
 printf '\n[pre-commit] OK: biome, tsc and vitest passed.\n'
