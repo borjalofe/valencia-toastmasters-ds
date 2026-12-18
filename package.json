@@ -11,6 +11,7 @@
     "biome ci": "biome ci .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "prepare": "git config core.hooksPath .githooks",
     "storybook": "pnpm --filter @vtm/storybook storybook"
   },
   "devDependencies": {

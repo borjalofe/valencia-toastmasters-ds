@@ -31,3 +31,4 @@ The packages are workspace-internal only. Nothing is published to npm, no packag
 
 - **Separate repositories.** Guarantees independent release cycles, but every change crossing tokens, components and apps becomes a chain of coordinated pull requests and version bumps. The design system is too small and too coupled to pay that cost now.
 - **npm workspaces.** Works, but pnpm gives stricter dependency resolution, faster installs through a content-addressed store and native `workspace:*` protocol support. The team already standardizes on pnpm.
+- **Husky.** Discarded. A versioned `.githooks/pre-commit` wired by the root `prepare` script with `git config core.hooksPath .githooks` gives the same behavior with no extra dependency, no `node_modules` install step inside the hook and no generated hook files. The hook keeps Biome on the staged files only, then runs the root `tsc --noEmit` and `vitest run --typecheck`.
