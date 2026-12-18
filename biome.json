@@ -11,6 +11,7 @@
       "!**/.next",
       "!**/storybook-static",
       "!**/playwright-report",
+      "!**/coverage",
       "!tests/playwright/__snapshots__/**/*.yml",
       "!tests/playwright/__snapshots__/**/*.png",
       "!pnpm-lock.yaml"

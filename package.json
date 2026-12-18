@@ -1,6 +1,7 @@
 {
   "name": "valencia-toastmasters-ds",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@11.18.0",
   "engines": {
     "node": ">=22"
