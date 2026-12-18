@@ -47,10 +47,24 @@ run_step() {
   printf '[pre-commit] %s done in %s\n' "$label" "$(format_duration "$started" "$(now_us)")"
 }
 
+# Steps 2 and 3 read the working tree while git records the index, so refuse a tree
+# where a tracked file differs from what the commit would carry.
+check_clean_index() {
+  local unstaged
+  unstaged="$(git diff --name-only)"
+  if [ -n "$unstaged" ]; then
+    printf '[pre-commit] These tracked files have changes that are not staged:\n' >&2
+    printf '%s\n' "$unstaged" | sed 's/^/[pre-commit]   /' >&2
+    fail "preflight" "Stage the changes with git add or stash them so the hook checks what the commit records, then commit again."
+  fi
+}
+
 # Sourcing the hook loads the functions above without running the steps.
 if [ "${BASH_SOURCE[0]}" != "$0" ]; then
   return 0
 fi
+
+check_clean_index
 
 run_step "1/3 biome" \
   "Fix the reported problems, stage the fixed files with git add, and commit again." \

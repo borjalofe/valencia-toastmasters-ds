@@ -46,6 +46,17 @@ const failure = (label: string, reason: string) =>
 let workDir = "";
 let callsFile = "";
 
+function git(...args: string[]) {
+  const result = spawnSync(
+    "git",
+    ["-c", "user.email=hook@example.test", "-c", "user.name=Hook Test", ...args],
+    { cwd: workDir, encoding: "utf8", timeout: 10_000 },
+  );
+  if (result.status !== 0) {
+    throw new Error(`git ${args.join(" ")} failed: ${result.stderr}`);
+  }
+}
+
 beforeEach(() => {
   workDir = mkdtempSync(join(tmpdir(), "hook-test-"));
   callsFile = join(workDir, "pnpm-calls.log");
@@ -67,6 +78,13 @@ beforeEach(() => {
     ].join("\n"),
   );
   chmodSync(stub, 0o755);
+
+  git("init", "-q", "-b", "main");
+  writeFileSync(join(workDir, "tracked.ts"), "export const value = 1;\n");
+  git("add", "tracked.ts");
+  git("commit", "-q", "-m", "base");
+  writeFileSync(join(workDir, "tracked.ts"), "export const value = 2;\n");
+  git("add", "tracked.ts");
 });
 
 afterEach(() => {
@@ -149,6 +167,26 @@ test("run_step() without a command says so and prints the banner", () => {
   expect(twoArgs.stdout).toBe("");
   expect(twoArgs.stderr).toBe(
     `${note}\n[pre-commit] FAILED at step 9/9 demo.\n[pre-commit] pnpm lint\n`,
+  );
+});
+
+test("an unstaged change in a tracked file stops the hook before any step runs", () => {
+  writeFileSync(join(workDir, "tracked.ts"), "export const value = 3;\n");
+
+  const run = runHook();
+
+  expect(run.status).toBe(1);
+  expect(run.stdout).toBe("");
+  expect(run.calls).toEqual([]);
+  expect(run.stderr).toBe(
+    [
+      "[pre-commit] These tracked files have changes that are not staged:",
+      "[pre-commit]   tracked.ts",
+      "",
+      "[pre-commit] FAILED at step preflight.",
+      "[pre-commit] Stage the changes with git add or stash them so the hook checks what the commit records, then commit again.",
+      "",
+    ].join("\n"),
   );
 });
 
