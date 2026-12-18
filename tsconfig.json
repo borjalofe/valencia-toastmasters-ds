@@ -1,0 +1,15 @@
+{
+	"extends": "./tsconfig.base.json",
+	"include": [
+		"packages/**/*.ts",
+		"packages/**/*.tsx",
+		"apps/**/*.ts",
+		"apps/**/*.tsx"
+	],
+	"exclude": [
+		"node_modules",
+		"**/node_modules",
+		"**/.next",
+		"**/storybook-static"
+	]
+}
