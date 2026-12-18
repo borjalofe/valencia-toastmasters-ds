@@ -11,6 +11,12 @@ importers:
       '@biomejs/biome':
         specifier: ^2.6.11
         version: 2.6.11
+      biome-quality:
+        specifier: 1.2.0
+        version: 1.2.0
+      biome-security:
+        specifier: 1.2.1
+        version: 1.2.1
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -511,6 +517,13 @@ packages:
   assertion-error@2.0.1:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
     engines: {node: '>=12'}
+
+  biome-quality@1.2.0:
+    resolution: {integrity: sha512-DUv+xZHRGpvCvK26csfYEwS3FlMmtqEHMF5zUZP7R7d32VzMwdjAWGDEBPKX3upIdWOaYjEIhvNyfIifqfhxrg==}
+
+  biome-security@1.2.1:
+    resolution: {integrity: sha512-V3lKsJK3OpV+ucnHWI3LfQ0exfzwIcpti+3zF3PLamo6VrOxDo4y++JaaRaD4FVWNLUbO4a9Q77PDA6eiL2Rag==}
+    engines: {node: '>=22'}
 
   caniuse-lite@1.0.30001835:
     resolution: {integrity: sha512-IG9v1v4TDMba/t3JZ1D1z1N+t2WIkFg3OnHbYwKR0tgbFbDK86BjYKUF1tPV4AzSESzvrSEDCPHvNs6oL5oyww==}
@@ -1127,6 +1140,10 @@ snapshots:
   '@vitest/spy@5.1.2': {}
 
   assertion-error@2.0.1: {}
+
+  biome-quality@1.2.0: {}
+
+  biome-security@1.2.1: {}
 
   caniuse-lite@1.0.30001835: {}
 

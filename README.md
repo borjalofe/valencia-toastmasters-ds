@@ -33,6 +33,12 @@ Typecheck the whole workspace:
 pnpm typecheck
 ```
 
+Check formatting and lint with Biome:
+
+```bash
+pnpm biome check .
+```
+
 Build the web app:
 
 ```bash

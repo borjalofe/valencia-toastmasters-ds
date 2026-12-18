@@ -1,13 +1,13 @@
 {
-	"name": "@vtm/storybook",
-	"version": "0.0.0",
-	"private": true,
-	"type": "module",
-	"scripts": {
-		"storybook": "echo \"Storybook setup lands in M1-07\""
-	},
-	"dependencies": {
-		"@vtm/tokens": "workspace:*",
-		"@vtm/ui": "workspace:*"
-	}
+  "name": "@vtm/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "echo \"Storybook setup lands in M1-07\""
+  },
+  "dependencies": {
+    "@vtm/tokens": "workspace:*",
+    "@vtm/ui": "workspace:*"
+  }
 }

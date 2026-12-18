@@ -19,6 +19,10 @@ Keep every package in one repository managed by pnpm workspaces:
 
 A shared `tsconfig.base.json` enables `strict` and maps the `@vtm/tokens` and `@vtm/ui` aliases to package sources so the whole repository typechecks from the root with `tsc --noEmit`.
 
+## Formatting and linting
+
+Biome (version 2.6.11) formats and lints the whole repository from the root `biome.json`. The formatter uses spaces with an indent width of 2, a line width of 100, double quotes and always adds semicolons. The linter enables Biome's recommended rules and loads two GritQL plugin packages declared in the root `devDependencies`: `biome-security` (its recommended preset) and `biome-quality` (its individual rules). Story files under `packages/ui/src/components/*.stories.tsx` relax the unused-variable check for Storybook `args`, and test files disable `noExplicitAny` for fixtures. Playwright snapshot files (`tests/playwright/__snapshots__/**/*.yml` and `*.png`), `storybook-static`, `.next` and `pnpm-lock.yaml` are excluded from checks.
+
 ## Distribution boundary
 
 The packages are workspace-internal only. Nothing is published to npm, no package is consumed outside this repository, and every `package.json` is `private`. Changing that boundary requires a new ADR.
