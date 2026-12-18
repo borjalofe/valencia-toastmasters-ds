@@ -57,6 +57,24 @@ Build the web app:
 pnpm --filter web build
 ```
 
+## Githook pre-commit
+
+The repository ships a versioned pre-commit hook in `.githooks/pre-commit`. The root `prepare` script runs `git config core.hooksPath .githooks` on `pnpm install`, so a fresh clone wires the hook without extra setup. To wire it by hand:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+pnpm only runs `prepare` when `pnpm install` actually changes the workspace, so an existing checkout that reports "Already up to date" may still need the command above.
+
+The hook runs three steps in order and stops at the first failure, printing the step and the files that broke it:
+
+1. `pnpm exec biome check --staged` formats and lints only the files in the git index, so unstaged work never blocks a commit.
+2. `pnpm tsc --noEmit` typechecks the whole workspace, because a type error can cross package boundaries.
+3. `pnpm vitest run --typecheck` runs the unit and type tests.
+
+Playwright, Lighthouse and Docker stay in CI: they need browsers and containers, they take minutes, and the hook has to stay fast enough to run on every commit.
+
 ## Layout
 
 - `packages/tokens`: design tokens (`@vtm/tokens`).

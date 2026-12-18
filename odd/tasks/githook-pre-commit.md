@@ -1,0 +1,32 @@
+# Versioned pre-commit githook with staged Biome, typecheck and Vitest
+
+Tracker: borjalofe/valencia-toastmasters-ds issue #3 ([UPDATE] M1-03). Branch: `issue/3-githook-pre-commit`.
+Spec source: the issue body is canonical; `## Specs` quotes its observable strings verbatim.
+
+## Specs
+
+- S1: `.githooks/pre-commit` executable and versioned with three steps: (a) `pnpm exec biome check --staged`, which only analyses the files in the git index; (b) `pnpm tsc --noEmit`; (c) `pnpm vitest run --typecheck`.
+- S2: the hook stops at the first failed step, prints the step and the files that broke it, and returns exit 1.
+- S3: root `package.json` script `prepare` running `git config core.hooksPath .githooks`. No `docker` and no `playwright` in the hook.
+- S4: acceptance 1 - after `pnpm install`, `git config core.hooksPath` returns `.githooks`.
+- S5: acceptance 2 - with a staged file that violates the formatter, the hook exits 1 and the output names `biome` and the path.
+- S6: acceptance 3 - with a staged file with a type error, the hook exits 1 and the output names `tsc`.
+- S7: acceptance 4 - with a failing unit test, the hook exits 1 and the output names `vitest`.
+- S8: acceptance 5 - a modified but unstaged file does not appear in the hook output.
+- S9: acceptance 6 - `grep -cE 'docker|playwright' .githooks/pre-commit` returns 0.
+- S10: documentation - "Githook pre-commit" section in `README.md` with `git config core.hooksPath .githooks`, the three steps and why Playwright stays in CI; `docs/adr/0001-estructura-monorepo.md` notes discarding husky.
+- S11: validation - `bash .githooks/pre-commit` with a clean staged file exits 0; with a Biome-violating staged file exits 1; `pnpm biome ci .` exits 0.
+
+Exclusions: Playwright, Lighthouse and Docker run in CI (Playwright issue of this milestone). Husky is discarded. Unstaged files are not analysed.
+
+## Tasks
+
+- T1 (S1-S3): `.githooks/pre-commit` with the three steps and root `prepare` script.
+- T2 (S4-S9, S11): verify the six acceptance behaviors and the three validation commands.
+- T3 (S10): README section and ADR 0001 note.
+
+## Log
+
+- L1: user request verbatim: "implementa #3"
+- L2: user decision: implement M1-06 (issue #6) first and then #3. Issue #6 delivered in PR #100.
+- L3: branch `issue/3-githook-pre-commit` created stacked on `issue/6-vitest-harness` (326ab6f), because the hook's Vitest step needs the harness and its tests to reach exit 0. Trace declared for issue 3.
