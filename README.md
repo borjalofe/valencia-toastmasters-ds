@@ -31,6 +31,14 @@ pnpm test
 
 Root `pnpm test` runs the Vitest projects defined in `packages/ui/vitest.config.ts` and `tests/vitest.config.ts` through the root `vitest.config.ts`. The `unit` project uses jsdom with Testing Library, jest-dom, user-event, vitest-axe and MSW; the `typecheck` project runs the `*.test-d.ts` type tests. The `hook` project runs `tests/hook/pre-commit.test.ts`, which drives `.githooks/pre-commit` with a stub `pnpm` and pins the banner, the remediation line and the exit code of every step.
 
+Run the Playwright harness (accessibility, keyboard and visual projects):
+
+```bash
+pnpm playwright test --project=a11y
+```
+
+`pnpm playwright test` builds and serves the static Storybook on http://127.0.0.1:6007 and the built web app on http://127.0.0.1:3000, so no separate `pnpm storybook` is needed. Specs live in `tests/playwright/<project>/` with helpers in `tests/playwright/utils/`: `axe.ts` runs axe-core with the `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and `wcag22aa` tags, `aria.ts` compares `.yml` ARIA snapshots under `tests/playwright/__snapshots__/aria`, and `keyboard.ts` drives Tab, Enter and Space only. The `visual` project stores goldens in `tests/playwright/__snapshots__/visual` with `maxDiffPixelRatio: 0` and runs in the pinned Docker image `mcr.microsoft.com/playwright:v1.49.0-noble` through `pnpm playwright:visual:docker`. The policy is in `docs/adr/0005-politica-de-tests.md`.
+
 Run the token audit (WCAG 2.1 contrast of `packages/tokens/tokens.css`, ported from `scripts/verify_tokens.py` in the archive repository):
 
 ```bash
