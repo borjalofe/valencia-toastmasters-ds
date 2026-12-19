@@ -30,6 +30,8 @@ Helpers live in `tests/playwright/utils/`:
 - `aria.ts` exports `checkAriaSnapshot`, which serializes the ARIA tree and compares it with a `.yml` snapshot through `toMatchSnapshot`, so `{arg}` drops the extension and `{ext}` keeps `.yml`.
 - `keyboard.ts` exports `tabTo`, `keyboardWalk`, `activateWithEnter` and `activateWithSpace`; every interaction goes through `page.keyboard`, never through clicks.
 
+The snapshot templates are the flat layout the issue asks for, so a golden is keyed only by its snapshot name: two specs that pass the same name share one file and `--update-snapshots` rewrites it for both. Snapshot names are therefore unique across suites and follow `<component>--<state>` (for example `button--primary` for ARIA and `button--primary.png` for visual).
+
 The `visual` project runs on the Docker image `mcr.microsoft.com/playwright:v1.49.0-noble`, pinned through `VISUAL_DOCKER_IMAGE` in the config and used by `pnpm playwright:visual:docker`. `@playwright/test` is pinned to `1.49.0` so the locally installed browser build matches the one inside the image.
 
 ## Alternatives considered

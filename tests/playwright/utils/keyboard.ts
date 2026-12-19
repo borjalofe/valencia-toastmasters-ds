@@ -1,5 +1,8 @@
 import { expect, type Page } from "@playwright/test";
 
+/** Keys the activation helpers can press on the focused element. */
+export type ActivationKey = "Enter" | "Space";
+
 /** A focus stop reached with the keyboard, identified for readable assertions. */
 export interface FocusStop {
   role: string;
@@ -38,16 +41,23 @@ export async function keyboardWalk(page: Page, stops: number): Promise<FocusStop
   return collected;
 }
 
-/** Activates the focused element with Enter and asserts the key was dispatched. */
-export async function activateWithEnter(page: Page): Promise<void> {
+/**
+ * Presses `key` on the focused element. The browser reports `BODY` or `HTML`
+ * as active element when no control has focus, so those count as "nothing
+ * focused" and fail before the key is sent.
+ */
+export async function activateWithKey(page: Page, key: ActivationKey): Promise<void> {
   const focused = await page.evaluate(() => document.activeElement?.tagName ?? "");
-  expect(focused, "no element is focused before Enter").not.toBe("");
-  await page.keyboard.press("Enter");
+  expect(focused, `no control is focused before ${key}`).not.toMatch(/^(|BODY|HTML)$/);
+  await page.keyboard.press(key);
 }
 
-/** Activates the focused element with Space and asserts the key was dispatched. */
+/** Activates the focused control with Enter. */
+export async function activateWithEnter(page: Page): Promise<void> {
+  await activateWithKey(page, "Enter");
+}
+
+/** Activates the focused control with Space. */
 export async function activateWithSpace(page: Page): Promise<void> {
-  const focused = await page.evaluate(() => document.activeElement?.tagName ?? "");
-  expect(focused, "no element is focused before Space").not.toBe("");
-  await page.keyboard.press("Space");
+  await activateWithKey(page, "Space");
 }
