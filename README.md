@@ -69,13 +69,25 @@ Check formatting and lint with Biome:
 pnpm biome check .
 ```
 
-Build the web app:
+## Web app
+
+`apps/web` is the Next.js App Router site with Tailwind v4 (`apps/web/app/globals.css` imports `tailwindcss` and the `@vtm/tokens` stylesheets, and `apps/web/postcss.config.mjs` loads `@tailwindcss/postcss`). It consumes `@vtm/tokens` and `@vtm/ui` with `workspace:*`, imports the layout `h1` and the `Button` from `@vtm/ui`, and serves the smoke route `/`.
+
+Run it locally on http://localhost:3000 with the three package scripts:
+
+```bash
+pnpm --filter web dev
+pnpm --filter web build
+pnpm --filter web start
+```
+
+The root shortcut for the build is:
 
 ```bash
 pnpm next build
 ```
 
-The root `next` script forwards to `pnpm --filter web exec next`, so `pnpm next build` and `pnpm --filter web build` run the same Next.js build.
+The root `next` script forwards to `pnpm --filter web exec next`, so `pnpm next build` and `pnpm --filter web build` run the same Next.js build. The App Router and workspace-consumption decision is in `docs/adr/0006-app-router-web.md`.
 
 ## CI
 
