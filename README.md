@@ -72,8 +72,24 @@ pnpm biome check .
 Build the web app:
 
 ```bash
-pnpm --filter web build
+pnpm next build
 ```
+
+The root `next` script forwards to `pnpm --filter web exec next`, so `pnpm next build` and `pnpm --filter web build` run the same Next.js build.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every pull request with `permissions: contents: read`, no `pull_request_target` and no `secrets`, and cancels previous runs of the same pull request through `concurrency`. A single job on `ubuntu-latest` runs these blocking checks, each as its own step so any failure fails the job:
+
+1. `pnpm install --frozen-lockfile` with the pnpm store cached by `actions/setup-node`.
+2. `pnpm biome ci`.
+3. `pnpm tsc --noEmit`.
+4. `pnpm vitest run --coverage`.
+5. `pnpm playwright test`, which runs the `a11y`, `keyboard` and `visual` Playwright projects in the same job after installing Chromium with `pnpm exec playwright install --with-deps chromium`.
+6. `pnpm storybook build`.
+7. `pnpm next build`.
+
+Reproduce the Playwright check locally with `pnpm playwright test`; it builds and serves the Storybook static output and the web app itself.
 
 ## Tokens
 

@@ -5,6 +5,13 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   ci:
     runs-on: ubuntu-latest
@@ -18,8 +25,26 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm biome ci .
-      - run: pnpm tsc --noEmit
-      - run: pnpm vitest run --passWithNoTests
-      - run: pnpm storybook build
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Biome
+        run: pnpm biome ci
+
+      - name: Typecheck
+        run: pnpm tsc --noEmit
+
+      - name: Unit tests with coverage
+        run: pnpm vitest run --coverage
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Playwright a11y, keyboard and visual projects
+        run: pnpm playwright test
+
+      - name: Storybook build
+        run: pnpm storybook build
+
+      - name: Next.js build
+        run: pnpm next build
