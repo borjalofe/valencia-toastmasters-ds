@@ -27,3 +27,7 @@ Exclusions: audits per component (Lighthouse is never run on an isolated compone
 ## Log
 
 - L1: user request verbatim: "implementa #11"
+- L2 decision (human, ask_user_choice): the Storybook sheet is audited on a desktop viewport with `throttlingMethod: "provided"`, keeping the six thresholds of S2. Simulated throttling scored the sheet 87 (`performance`) on desktop and 39 on mobile.
+- L3 deviation: the issue names `docs/adr/0002-politica-de-tests.md`; the Playwright test policy is `docs/adr/0005-politica-de-tests.md`, so the Lighthouse section went there. Reported on the issue and the pull request.
+- L4 deviation: the repository had no stories, so the smoke story is a fixture in `apps/storybook/stories/smoke.stories.tsx` (icon-only button named by its `aria-label`), with the stories glob in `.storybook/main.ts` extended. Component stories in `packages/ui` stay with M1-13.
+- L5 evidence: T1-T4 landed in commit 9c466c8 on `issue/11-lighthouse-audit`, pull request #120. Lighthouse run: Storybook sheet `accessibility=100 performance=99 best-practices=96 seo=100 largest-contentful-paint=513 cumulative-layout-shift=0`, web route `accessibility=100 performance=100 best-practices=96 seo=100 largest-contentful-paint=76 cumulative-layout-shift=0`; removing the `aria-label` failed with `accessibility 87 is below the minimum 100`. `pnpm tsc --noEmit`, `pnpm vitest run` (90 tests) and `pnpm biome ci` (13 pre-existing warnings) passed.
