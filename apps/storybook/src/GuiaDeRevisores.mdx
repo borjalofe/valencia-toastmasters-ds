@@ -1,0 +1,41 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guía de revisores" />
+
+# Guía de revisores
+
+Esta página explica cómo abrir el taller de componentes y qué mirar en cada story antes de aprobarla. No hace falta leer código fuente.
+
+## Abrir el taller
+
+Desde la raíz del repositorio:
+
+```sh
+pnpm storybook
+```
+
+Storybook queda disponible en http://localhost:6006. En la barra superior, el selector `Tema` cambia entre claro y oscuro, así que cada story se revisa en los dos temas.
+
+## Usar el panel de controles
+
+El panel **Controls** muestra una fila por cada propiedad del componente. Cambiar un valor actualiza la story al instante y la descripción de cada fila dice qué cambia en pantalla.
+
+| Control | Qué hace | Se usa para |
+| --- | --- | --- |
+| `select` | Desplegable con una lista cerrada de valores | variante, tamaño o tono |
+| `boolean` | Casilla para encender o apagar algo | `disabled`, ancho completo |
+| `text` | Campo de texto corto | etiqueta, título o placeholder |
+| `number` | Campo numérico con mínimo, máximo y paso | número de columnas |
+| `range` | Deslizador para un valor numérico acotado | valor de progreso |
+
+El contrato completo de controles, con el resto de tipos permitidos, está en `docs/storybook.md`.
+
+## Leer el panel de accesibilidad
+
+La pestaña **Accessibility** corre axe-core sobre la story abierta y agrupa el resultado en tres bloques:
+
+- **Violations**: reglas que la story incumple. Cualquier entrada acá bloquea la revisión.
+- **Passes**: reglas que la story cumple, con el detalle de qué elementos las satisfacen.
+- **Incomplete**: reglas que axe-core no pudo decidir solo y necesitan una mirada humana, como el contraste sobre un fondo con imagen.
+
+Una story con entradas en **Violations** no está lista para aprobar: hay que corregir el componente o la story y volver a abrir la pestaña.
