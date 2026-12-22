@@ -58,6 +58,8 @@ The audit forced three changes on the Storybook shell and fixture: `.storybook/p
 
 The `visual` project runs on the Docker image `mcr.microsoft.com/playwright:v1.49.0-noble`, pinned through `VISUAL_DOCKER_IMAGE` in the config and used by `pnpm playwright:visual:docker`. `@playwright/test` is pinned to `1.49.0` so the locally installed browser build matches the one inside the image.
 
+Goldens are written inside that image and nowhere else. The M1-13 Button renders 108 px wide on the host and 111 px on the CI runner, a difference that comes from the default sans font each machine resolves, so a golden written on the host fails `maxDiffPixelRatio: 0` on the runner. The image ships Node 22.11, below the 22.12 that Storybook 11 requires, so the image cannot build the static Storybook: `pnpm playwright:visual:docker` builds it on the host and `playwright.visual.config.ts` reuses `VISUAL_PROJECT` from the root config to serve the built files and run only the `visual` project inside the container. CI runs `a11y` and `keyboard` on the runner with `pnpm playwright test --project=a11y --project=keyboard` and the `visual` project through the same Docker script.
+
 ## Alternatives considered
 
 - **Compare screenshots on the host browser**: rejected. Font rasterization and subpixel rendering differ between hosts, and `maxDiffPixelRatio: 0` turns those differences into noise. A fixed image makes the browser build and its libraries part of the golden.
@@ -70,7 +72,7 @@ The `visual` project runs on the Docker image `mcr.microsoft.com/playwright:v1.4
 ## Consequences
 
 - Any Playwright run pays the Storybook and Next.js builds before the first spec starts (about a minute on a clean cache).
-- The `visual` project needs Docker on the host; the `a11y` and `keyboard` projects only need the locally installed browser.
+- The `visual` project needs Docker on the host; the `a11y` and `keyboard` projects only need the locally installed browser. Regenerate goldens with `pnpm playwright:visual:docker --update-snapshots`; a golden regenerated on the host fails on any other machine.
 - `tests/playwright/a11y/harness.spec.ts` is the first spec: it proves both served origins answer 200.
 - Specs of real components arrive from M1-13; CI execution is M1-09. The Lighthouse audit of M1-11 runs in the `a11y` project, so any Playwright run pays two extra Lighthouse runs of a few seconds each.
 - With `throttlingMethod: "provided"` the two scores depend on the machine that runs the test: a slow CI runner can score below a fast workstation. The audit watches the gap through the 90 performance and 2500 ms LCP bounds, which measured runs on this repository clear with a wide margin.
