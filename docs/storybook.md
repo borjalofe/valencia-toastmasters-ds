@@ -5,20 +5,44 @@ http://localhost:6006 and `pnpm storybook build` writes the static build in
 `apps/storybook/storybook-static` (gitignored, never published; see
 `docs/adr/0003-storybook-local.md`).
 
-The stories it shows live in `packages/ui/src/**/*.stories.@(ts|tsx)`. The preview
-imports `@vtm/tokens/tokens.css` and `@vtm/tokens/theme.css`, wraps every story in a
-container with `data-theme="light"` or `data-theme="dark"` and adds the `dark` class
-for the dark choice, so one story can be reviewed in both themes from the `Tema`
-toolbar.
+The stories it shows live in `packages/ui/src/**/*.stories.@(ts|tsx)`. The Storybook
+app adds `apps/storybook/stories/smoke.stories.tsx` and the reviewer guide
+`apps/storybook/src/GuiaDeRevisores.mdx`.
 
-The Accessibility panel runs axe-core with the `wcag2a`, `wcag2aa`, `wcag21a` and
+`apps/storybook/.storybook/preview.css` is the only stylesheet the preview imports:
+`@import "tailwindcss"`, `@vtm/tokens/tokens.css` and `@vtm/tokens/theme.css`, plus
+`@source` entries for `packages/ui/src`, `../stories` and `../src`. Without it the
+component utilities never reach the canvas and every story renders unstyled.
+
+`preview.tsx` wraps every story in `<main>` inside a container with
+`data-theme="light"` or `data-theme="dark"` and adds the `dark` class for the dark
+choice, so one story can be reviewed in both themes from the `Tema` toolbar. The
+Accessibility panel runs axe-core with the `wcag2a`, `wcag2aa`, `wcag21a` and
 `wcag21aa` tags and is configured to fail the story on a violation.
 
-No story exists yet, so this contract has no automated enforcement: `pnpm storybook
-build` proves the configuration compiles but runs no axe check. The first story added
-must be checked in the Accessibility panel, and wiring the a11y checks into CI needs a
-story to run against and a browser test runner, which belongs with the stories and the
-Playwright-against-Storybook issue rather than with this configuration.
+## Automated checks
+
+CI enforces the contract against the static build, never against the dev server:
+
+- `pnpm playwright test --project=a11y --project=keyboard` runs on the runner.
+  `tests/playwright/a11y/*.spec.ts` checks axe and the ARIA snapshot of each story;
+  `tests/playwright/keyboard/*.spec.ts` walks the Tab order. The a11y spec waits for
+  the addon's own axe run before calling `checkA11y`, because the addon injects
+  axe-core 4.14.1 and `@axe-core/playwright` injects 4.10.1, and the overlap makes
+  axe fail with an unknown-rule result.
+- `pnpm playwright:visual:docker` runs the `visual` project inside
+  `mcr.microsoft.com/playwright:v1.49.0-noble`. Goldens are font-dependent and only
+  stable in that image: the button measures 100 px there, 108 px on the host and
+  111 px on the runner with `maxDiffPixelRatio: 0`. Regenerate them with
+  `pnpm playwright:visual:docker --update-snapshots` and never on the host. The
+  image ships Node 22.11 and Storybook 11 requires 22.12 or newer, so the script
+  builds the static Storybook on the host and the container only serves it.
+- `tests/playwright/a11y/lighthouse.spec.ts` holds the six Lighthouse thresholds
+  (`tests/playwright/utils/lighthouse.ts`) for the Storybook canvas and `apps/web`.
+
+The reviewer guide page `apps/storybook/src/GuiaDeRevisores.mdx` explains the
+contract below inside Storybook, and `docs/components.md` tracks which components
+already have a story and the checks that go with it.
 
 ## Control contract
 
@@ -86,9 +110,9 @@ const meta = {
   argTypes: {
     variant: {
       control: { type: "select" },
-      options: ["primary", "secondary", "ghost"],
+      options: ["default", "destructive", "outline", "secondary", "ghost", "link"],
       description: "Visual weight of the button. Use ghost for tertiary actions.",
-      table: { defaultValue: { summary: "primary" } },
+      table: { defaultValue: { summary: "default" } },
     },
     disabled: {
       control: { type: "boolean" },
