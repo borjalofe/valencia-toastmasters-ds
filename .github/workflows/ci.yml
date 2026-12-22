@@ -40,8 +40,11 @@ jobs:
       - name: Install Playwright browsers
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Playwright a11y, keyboard and visual projects
-        run: pnpm playwright test
+      - name: Playwright a11y and keyboard projects
+        run: pnpm playwright test --project=a11y --project=keyboard
+
+      - name: Playwright visual project in the pinned Docker image
+        run: pnpm playwright:visual:docker
 
       - name: Storybook build
         run: pnpm storybook build

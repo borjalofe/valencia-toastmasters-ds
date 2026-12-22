@@ -31,7 +31,9 @@ for (const { state, url, role } of STATES) {
     test(`the ${state} Button keeps its pixels in the ${theme} theme`, async ({ page }) => {
       await page.goto(`${url}&globals=theme:${theme}`);
       const button = page.getByRole(role, { name: "Inscribirme" });
-      await expect(button).toBeVisible();
+      // The container loads the Storybook preview chunk for every page; under
+      // parallel workers the first paint can pass the 5 s default.
+      await expect(button).toBeVisible({ timeout: 30_000 });
 
       await expect(button).toHaveScreenshot(`button-${state}-${theme}.png`, {
         maxDiffPixelRatio: 0,

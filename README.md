@@ -35,9 +35,10 @@ Run the Playwright harness (accessibility, keyboard and visual projects):
 
 ```bash
 pnpm playwright test --project=a11y
+pnpm playwright:visual:docker
 ```
 
-`pnpm playwright test` builds and serves the static Storybook on http://127.0.0.1:6007 and the built web app on http://127.0.0.1:3000, so no separate `pnpm storybook` is needed. Specs live in `tests/playwright/<project>/` with helpers in `tests/playwright/utils/`: `axe.ts` runs axe-core with the `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and `wcag22aa` tags, `aria.ts` compares `.yml` ARIA snapshots under `tests/playwright/__snapshots__/aria`, and `keyboard.ts` drives Tab, Enter and Space only. `lighthouse.ts` runs Lighthouse on the Storybook smoke story sheet and the web smoke route, fails naming the URL and the metric that misses its threshold, and reuses the Chromium that Playwright installs. Golden names are unique across suites and follow `<component>--<state>`, because the flat snapshot templates key a golden by its name alone. The `visual` project stores goldens in `tests/playwright/__snapshots__/visual` with `maxDiffPixelRatio: 0` and runs in the pinned Docker image `mcr.microsoft.com/playwright:v1.49.0-noble` through `pnpm playwright:visual:docker`. The policy is in `docs/adr/0005-politica-de-tests.md`.
+`pnpm playwright test` builds and serves the static Storybook on http://127.0.0.1:6007 and the built web app on http://127.0.0.1:3000, so no separate `pnpm storybook` is needed. Specs live in `tests/playwright/<project>/` with helpers in `tests/playwright/utils/`: `axe.ts` runs axe-core with the `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and `wcag22aa` tags, `aria.ts` compares `.yml` ARIA snapshots under `tests/playwright/__snapshots__/aria`, and `keyboard.ts` drives Tab, Enter and Space only. `lighthouse.ts` runs Lighthouse on the Storybook smoke story sheet and the web smoke route, fails naming the URL and the metric that misses its threshold, and reuses the Chromium that Playwright installs. Golden names are unique across suites and follow `<component>--<state>`, because the flat snapshot templates key a golden by its name alone. The `visual` project stores goldens in `tests/playwright/__snapshots__/visual` with `maxDiffPixelRatio: 0` and runs in the pinned Docker image `mcr.microsoft.com/playwright:v1.49.0-noble` through `pnpm playwright:visual:docker`; glyph widths come from the fonts the image ships, so a golden written on the host fails on another machine (`pnpm playwright:visual:docker --update-snapshots` rewrites them). The image ships Node 22.11 and Storybook 11 needs 22.12, so that script builds the static Storybook on the host and the container only serves the built files and runs the `visual` project. The policy is in `docs/adr/0005-politica-de-tests.md`.
 
 Run the token audit (WCAG 2.1 contrast of `packages/tokens/tokens.css`, ported from `scripts/verify_tokens.py` in the archive repository):
 
@@ -97,11 +98,11 @@ The root `next` script forwards to `pnpm --filter web exec next`, so `pnpm next 
 2. `pnpm biome ci`.
 3. `pnpm tsc --noEmit`.
 4. `pnpm vitest run --coverage`.
-5. `pnpm playwright test`, which runs the `a11y`, `keyboard` and `visual` Playwright projects in the same job after installing Chromium with `pnpm exec playwright install --with-deps chromium`.
+5. `pnpm playwright test --project=a11y --project=keyboard` on the runner after installing Chromium with `pnpm exec playwright install --with-deps chromium`, then `pnpm playwright:visual:docker`, which runs the `visual` project inside the pinned image so the goldens match the fonts the image ships.
 6. `pnpm storybook build`.
 7. `pnpm next build`.
 
-Reproduce the Playwright check locally with `pnpm playwright test`; it builds and serves the Storybook static output and the web app itself.
+Reproduce the Playwright checks locally with `pnpm playwright test --project=a11y --project=keyboard` and `pnpm playwright:visual:docker`; each run builds and serves the Storybook static output and the web app itself. Only the visual project needs Docker.
 
 ## Tokens
 
