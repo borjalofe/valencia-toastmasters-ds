@@ -1,3 +1,6 @@
-- main:
+- banner:
   - heading "Valencia Toastmasters" [level=1]
+  - button "Join us"
+- main:
+  - paragraph: Smoke route for the Playwright harness.
 - alert

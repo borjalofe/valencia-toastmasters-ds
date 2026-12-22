@@ -16,6 +16,10 @@ test("the built web app landing route responds 200", async ({ page }) => {
 
   expect(response?.status()).toBe(200);
   await expect(page.locator("body")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Valencia Toastmasters" }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Join us" })).toBeVisible();
   await checkA11y(page);
   await checkAriaSnapshot(page, "harness-web");
 });
