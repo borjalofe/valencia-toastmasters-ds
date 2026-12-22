@@ -24,7 +24,9 @@
     "@types/node": "^22.20.8",
     "biome-quality": "1.2.0",
     "biome-security": "1.2.1",
+    "chrome-launcher": "1.2.1",
     "http-server": "^14.1.1",
+    "lighthouse": "13.9.1",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   }
