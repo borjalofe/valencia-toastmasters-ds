@@ -1,6 +1,5 @@
 import type { Decorator, Preview } from "@storybook/nextjs-vite";
-import "@vtm/tokens/theme.css";
-import "@vtm/tokens/tokens.css";
+import "./preview.css";
 
 type ThemeChoice = "claro" | "oscuro";
 
