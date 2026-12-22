@@ -13,7 +13,9 @@ const withTheme: Decorator = (Story, context) => {
       className={dark ? "dark" : undefined}
       style={{ background: "var(--background)", color: "var(--foreground)" }}
     >
-      <Story />
+      <main>
+        <Story />
+      </main>
     </div>
   );
 };
