@@ -13,6 +13,20 @@ export {
   badgeVariants,
 } from "./components/badge";
 export {
+  Breadcrumb,
+  BreadcrumbItem,
+  type BreadcrumbItemProps,
+  BreadcrumbLink,
+  type BreadcrumbLinkProps,
+  BreadcrumbList,
+  type BreadcrumbListProps,
+  BreadcrumbPage,
+  type BreadcrumbPageProps,
+  type BreadcrumbProps,
+  BreadcrumbSeparator,
+  type BreadcrumbSeparatorProps,
+} from "./components/breadcrumb";
+export {
   Card,
   CardContent,
   type CardContentProps,
