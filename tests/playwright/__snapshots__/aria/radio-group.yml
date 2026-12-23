@@ -1,0 +1,8 @@
+- main:
+  - radiogroup "Canal":
+    - radio "Llamada" [checked]
+    - text: Llamada
+    - radio "Correo"
+    - text: Correo
+    - radio "Visita"
+    - text: Visita

@@ -5,6 +5,12 @@ export { Checkbox, type CheckboxProps } from "./components/checkbox";
 export { Input, type InputProps } from "./components/input";
 export { Label, type LabelProps, labelVariants } from "./components/label";
 export {
+  RadioGroup,
+  RadioGroupItem,
+  type RadioGroupItemProps,
+  type RadioGroupProps,
+} from "./components/radio-group";
+export {
   Select,
   SelectContent,
   SelectItem,
