@@ -24,3 +24,4 @@ export { Textarea, type TextareaProps } from "./components/textarea";
 export function brandColor(): string {
   return colors.brand;
 }
+export { Switch, type SwitchProps } from "./components/switch";
