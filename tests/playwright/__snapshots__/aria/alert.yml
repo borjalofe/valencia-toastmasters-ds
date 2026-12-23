@@ -1,0 +1,4 @@
+- main:
+  - status:
+    - heading "Reunión confirmada" [level=5]
+    - text: El club se reúne el jueves a las 19:00 en el aula 3.
