@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Fragment } from "react";
 import {
   Select,
   SelectContent,
@@ -81,13 +82,14 @@ const meta = {
           <SelectValue placeholder={args.placeholder} />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="manzana">Manzana</SelectItem>
-          <SelectItem value="banana">Banana</SelectItem>
-          <SelectItem value="cereza" disabled>
-            Cereza
-          </SelectItem>
-          <SelectSeparator />
-          <SelectItem value="durazno">Durazno</SelectItem>
+          {args.opciones.map((opcion, index) => (
+            <Fragment key={opcion}>
+              {index === args.opciones.length - 1 ? <SelectSeparator /> : null}
+              <SelectItem value={opcion} disabled={opcion === "cereza"}>
+                {opcion.charAt(0).toUpperCase() + opcion.slice(1)}
+              </SelectItem>
+            </Fragment>
+          ))}
         </SelectContent>
       </Select>
     </div>
