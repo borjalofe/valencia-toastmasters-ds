@@ -27,13 +27,14 @@ Exclusions: "No escribe `aria-checked` propio; `radio-group` es M2-06."
 
 - L1: user request verbatim: "mergeada, continúa con #18"
 - L2: `data-slot` lives on the rendered parts: `checkbox` on the Radix root, plus `checkbox-box` and `checkbox-indicator`.
-- L3: the component writes no `aria-checked`; the test pins `aria-checked="mixed"` for `checked="indeterminate"`, a value only Radix publishes, and `checkbox.tsx` contains no `aria-checked` literal.
+- L3: the component writes no `aria-checked`; the test pins `aria-checked="mixed"` for `checked="indeterminate"`, a value only Radix publishes, and `checkbox.tsx` writes no `aria-checked` attribute in JSX (the word appears only in its doc comment).
 - L4: the two glyphs (check and dash) are distinct paths rendered inside the Radix indicator and toggled with `group-data-[state=indeterminate]`; jsdom applies no CSS, so the test pins the two paths and the visibility classes.
 - L5: the focus ring sits on the 18 px box through `group-focus-visible`, because the focusable button is the 44 px root.
 - L6: `indeterminate` can only be controlled, while the checked story stays uncontrolled so Space can toggle it; the `unchecked` story is the one the keyboard spec drives.
 - L7: Playwright split by directory (`a11y/`, `keyboard/`, `visual/`) as in #13-#17. `checkbox.yml` was written by the runner on the first pass and the rerun passed.
 - L8: the disabled state drops opacity entirely and uses `--muted` with `--muted-foreground`, as the issue requires.
 - L9: evidence: `pnpm vitest run packages/ui/src/components/checkbox.test.tsx` 5 passed; `pnpm vitest run` 12 files, 124 tests, no type errors; `pnpm playwright test --project=a11y --project=keyboard` on the checkbox specs 3 passed with `axe violations: 0`; `pnpm playwright:visual:docker tests/playwright/visual/checkbox.spec.ts` 8 passed after generating the eight goldens; `pnpm tsc --noEmit` exit 0; `pnpm biome ci` 0 errors.
+- L10: independent `gentle-ai-verify` marked S1 to S8 met (the four commands exit 0 in the repository root; `axe violations: 0`, 3 passed) and confirmed Risk item 5: declared in `packages/ui/package.json`, lockfile importer specifier `^1.4.6`, resolved 1.4.6, no other manifest changed, lockfile diff 47 insertions and 0 deletions. It could not run the Docker visual suite, which stays parent-owned: 8 goldens passed there without updates. It repeated the #17 finding that a copied scratch tree aborts on the pnpm workspace state check, and needed `PLAYWRIGHT_BROWSERS_PATH` for its clean `HOME`.
 
 ## Scope limit
 
