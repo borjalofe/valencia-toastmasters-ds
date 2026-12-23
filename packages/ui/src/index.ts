@@ -8,6 +8,11 @@ export {
   alertVariants,
 } from "./components/alert";
 export {
+  Badge,
+  type BadgeProps,
+  badgeVariants,
+} from "./components/badge";
+export {
   Card,
   CardContent,
   type CardContentProps,
