@@ -1,0 +1,3 @@
+- main:
+  - checkbox "Acepto los términos"
+  - text: Acepto los términos
