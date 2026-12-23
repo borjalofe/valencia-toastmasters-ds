@@ -27,6 +27,7 @@ export {
   type CardTitleProps,
   cardVariants,
 } from "./components/card";
+export { Separator, type SeparatorProps } from "./components/separator";
 
 import { colors } from "@vtm/tokens";
 
