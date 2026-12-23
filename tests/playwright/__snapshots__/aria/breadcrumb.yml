@@ -1,0 +1,8 @@
+- main:
+  - navigation "Ruta de navegación":
+    - list:
+      - listitem:
+        - link "Inicio"
+      - listitem:
+        - link "Actividades"
+      - listitem: Reuniones
