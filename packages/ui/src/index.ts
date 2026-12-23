@@ -7,6 +7,21 @@ export {
   type AlertTitleProps,
   alertVariants,
 } from "./components/alert";
+export {
+  Card,
+  CardContent,
+  type CardContentProps,
+  CardDescription,
+  type CardDescriptionProps,
+  CardFooter,
+  type CardFooterProps,
+  CardHeader,
+  type CardHeaderProps,
+  type CardProps,
+  CardTitle,
+  type CardTitleProps,
+  cardVariants,
+} from "./components/card";
 
 import { colors } from "@vtm/tokens";
 
