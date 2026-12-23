@@ -1,3 +1,13 @@
+export {
+  Alert,
+  AlertDescription,
+  type AlertDescriptionProps,
+  type AlertProps,
+  AlertTitle,
+  type AlertTitleProps,
+  alertVariants,
+} from "./components/alert";
+
 import { colors } from "@vtm/tokens";
 
 export { Button, type ButtonProps, buttonVariants } from "./components/button";
