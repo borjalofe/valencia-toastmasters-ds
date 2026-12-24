@@ -24,32 +24,63 @@ test("Escape closes the select without changing the value", async ({ page }) => 
 test("Home and End reach the extremes and a disabled item is never selected", async ({ page }) => {
   await page.goto(SELECT_STORY_URL);
   const trigger = page.getByRole("combobox", { name: "Fruta" });
+  const bySlot = page.locator("[data-slot='select-trigger']");
   await expect(trigger).toBeVisible();
+
+  // The popup mounts, takes focus and restores it to the trigger on close, so
+  // each key waits for that settled state. A press that lands before focus is
+  // inside the listbox reaches the trigger, which ignores Home and End, and the
+  // commit keeps the previous value.
+  const open = async () => {
+    await page.keyboard.press("Enter");
+    await expect(bySlot).toHaveAttribute("aria-expanded", "true");
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const active = document.activeElement;
+          const listbox = document.querySelector("[role='listbox']");
+          return Boolean(listbox && active && listbox.contains(active));
+        }),
+      )
+      .toBe(true);
+  };
+  const commit = async () => {
+    await page.keyboard.press("Enter");
+    await expect(bySlot).toHaveAttribute("aria-expanded", "false");
+    await expect(bySlot).toBeFocused();
+  };
+
+  // Each navigation asserts the highlighted option before committing, so a key
+  // that lands before the list registers is reported where it happens.
+  const moveTo = async (key: string, option: string) => {
+    await page.keyboard.press(key);
+    await expect(page.locator("[role='option'][data-highlighted]")).toHaveText(option);
+  };
 
   // End jumps to the last enabled option.
   await trigger.focus();
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("End");
-  await page.keyboard.press("Enter");
+  await open();
+  await moveTo("End", "Durazno");
+  await commit();
   await expect(trigger).toHaveText(/Durazno/);
 
   // Home jumps back to the first enabled option.
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("Home");
-  await page.keyboard.press("Enter");
+  await open();
+  await moveTo("Home", "Manzana");
+  await commit();
   await expect(trigger).toHaveText(/Manzana/);
 
   // ArrowDown moves one enabled option at a time; ArrowUp from the last
   // option skips the disabled Cereza and lands on Banana.
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("Enter");
+  await open();
+  await moveTo("ArrowDown", "Banana");
+  await commit();
   await expect(trigger).toHaveText(/Banana/);
 
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("End");
-  await page.keyboard.press("ArrowUp");
-  await page.keyboard.press("Enter");
+  await open();
+  await moveTo("End", "Durazno");
+  await moveTo("ArrowUp", "Banana");
+  await commit();
   await expect(trigger).toHaveText(/Banana/);
   await expect(page.getByRole("option", { name: "Cereza" })).toHaveCount(0);
 });
