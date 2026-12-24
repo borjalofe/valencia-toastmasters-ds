@@ -1,6 +1,10 @@
 packages:
   - "packages/*"
   - "apps/*"
+# postcss 8.5.35 closes GHSA-6g55-p6wh-862q and the other postcss advisories;
+# next 15.5.31 still pulls 8.4.31 (issue #138).
+overrides:
+  postcss: 8.5.35
 allowBuilds:
   esbuild: true
   msw: false
