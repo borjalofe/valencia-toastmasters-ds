@@ -1,3 +1,4 @@
 - main:
   - text: Email
-  - textbox "Email"
+  - textbox "Email":
+    - /placeholder: nombre@valenciatoastmasters.es

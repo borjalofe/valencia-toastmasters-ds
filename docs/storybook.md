@@ -31,12 +31,13 @@ CI enforces the contract against the static build, never against the dev server:
   axe-core 4.14.1 and `@axe-core/playwright` injects 4.10.1, and the overlap makes
   axe fail with an unknown-rule result.
 - `pnpm playwright:visual:docker` runs the `visual` project inside
-  `mcr.microsoft.com/playwright:v1.49.0-noble`. Goldens are font-dependent and only
+  `mcr.microsoft.com/playwright:v1.66.1-noble`. Goldens are font-dependent and only
   stable in that image: the button measures 100 px there, 108 px on the host and
   111 px on the runner with `maxDiffPixelRatio: 0`. Regenerate them with
   `pnpm playwright:visual:docker --update-snapshots` and never on the host. The
-  image ships Node 22.11 and Storybook 11 requires 22.12 or newer, so the script
-  builds the static Storybook on the host and the container only serves it.
+  image ships Node 26.15.1, but the script still builds the static Storybook on
+  the host and the container only serves it, so the golden run does not depend on
+  the Node version inside the image.
 - `tests/playwright/a11y/lighthouse.spec.ts` holds the six Lighthouse thresholds
   (`tests/playwright/utils/lighthouse.ts`) for the Storybook canvas and `apps/web`.
 

@@ -11,7 +11,7 @@ export const WEB_URL = "http://127.0.0.1:3000";
  * version in package.json so the browser build inside the image matches the
  * one that wrote the goldens.
  */
-export const VISUAL_DOCKER_IMAGE = "mcr.microsoft.com/playwright:v1.49.0-noble";
+export const VISUAL_DOCKER_IMAGE = "mcr.microsoft.com/playwright:v1.66.1-noble";
 
 const ARIA_SNAPSHOTS = "tests/playwright/__snapshots__/aria/{arg}{ext}";
 const VISUAL_SNAPSHOTS = "tests/playwright/__snapshots__/visual/{arg}{ext}";

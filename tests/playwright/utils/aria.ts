@@ -8,9 +8,10 @@ import { expect, type Locator, type Page } from "@playwright/test";
  * strips the extension from the name for `{arg}` and keeps `.yml` for `{ext}`.
  */
 export async function checkAriaSnapshot(target: Page | Locator, name: string): Promise<void> {
-  // Playwright 1.49 exposes ariaSnapshot() on Locator only, so a Page target
-  // serializes its body element.
-  const locator = "ariaSnapshot" in target ? target : target.locator("body");
+  // A Page target serializes its body element; a Locator target serializes
+  // its own subtree. `goto` is the marker that tells them apart under
+  // Playwright 1.66, where both expose `ariaSnapshot()`.
+  const locator = "goto" in target ? target.locator("body") : target;
   const snapshot = await locator.ariaSnapshot();
 
   expect(snapshot).toMatchSnapshot(`${name}.yml`);

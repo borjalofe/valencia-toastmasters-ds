@@ -2,7 +2,9 @@
   - navigation "Ruta de navegación":
     - list:
       - listitem:
-        - link "Inicio"
+        - link "Inicio":
+          - /url: /
       - listitem:
-        - link "Actividades"
+        - link "Actividades":
+          - /url: /actividades
       - listitem: Reuniones

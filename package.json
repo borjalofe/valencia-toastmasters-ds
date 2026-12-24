@@ -14,13 +14,13 @@
     "prepare": "sh -c 'if [ \"$(git rev-parse --is-inside-work-tree 2>/dev/null)\" = \"true\" ]; then git config core.hooksPath .githooks; else echo \"[prepare] pre-commit hook not wired: not inside a git work tree\"; fi'",
     "storybook": "pnpm --filter @vtm/storybook storybook",
     "playwright": "playwright",
-    "playwright:visual:docker": "pnpm --filter @vtm/storybook build && docker run --rm --ipc=host -v \"$PWD:/work\" -w /work mcr.microsoft.com/playwright:v1.49.0-noble node node_modules/@playwright/test/cli.js test --config=playwright.visual.config.ts",
+    "playwright:visual:docker": "pnpm --filter @vtm/storybook build && docker run --rm --ipc=host -v \"$PWD:/work\" -w /work mcr.microsoft.com/playwright:v1.66.1-noble node node_modules/@playwright/test/cli.js test --config=playwright.visual.config.ts",
     "next": "pnpm --filter web exec next"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.1",
     "@biomejs/biome": "^2.6.11",
-    "@playwright/test": "1.49.0",
+    "@playwright/test": "1.66.1",
     "@types/node": "^22.20.8",
     "biome-quality": "1.2.0",
     "biome-security": "1.2.1",
