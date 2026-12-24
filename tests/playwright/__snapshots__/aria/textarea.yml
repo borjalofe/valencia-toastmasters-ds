@@ -1,3 +1,4 @@
 - main:
   - text: Mensaje
-  - textbox "Mensaje"
+  - textbox "Mensaje":
+    - /placeholder: Contanos en qué podemos ayudarte
