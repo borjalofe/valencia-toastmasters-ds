@@ -1,0 +1,12 @@
+- main:
+  - navigation "Secciones de la página":
+    - list:
+      - listitem:
+        - link "Sobre la reunión":
+          - /url: "#sobre-la-reunion"
+      - listitem:
+        - link "Roles":
+          - /url: "#roles"
+      - listitem:
+        - link "Calendario":
+          - /url: "#calendario"
