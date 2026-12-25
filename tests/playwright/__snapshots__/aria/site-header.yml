@@ -1,0 +1,19 @@
+- main:
+  - link "Valencia Toastmasters":
+    - /url: /
+  - navigation "Principal":
+    - list:
+      - listitem:
+        - link "Inicio":
+          - /url: /
+      - listitem:
+        - button "La reunión"
+      - listitem:
+        - link "Cómo asistir":
+          - /url: /como-asistir
+      - listitem:
+        - link "Contacto":
+          - /url: /contacto
+  - search "Buscar":
+    - searchbox "Buscar"
+    - button "Buscar"
