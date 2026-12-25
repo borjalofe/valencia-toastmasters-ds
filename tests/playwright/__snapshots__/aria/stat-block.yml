@@ -1,0 +1,11 @@
+- main:
+  - list:
+    - listitem:
+      - paragraph: "+12.000"
+      - paragraph: Discursos evaluados con feedback individual
+    - listitem:
+      - paragraph: "120"
+      - paragraph: Socios y socias activos en Valencia
+    - listitem:
+      - paragraph: "8"
+      - paragraph: Concursos anuales de oratoria y evaluación
