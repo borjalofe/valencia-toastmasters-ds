@@ -41,6 +41,11 @@ export {
   type CardTitleProps,
   cardVariants,
 } from "./components/card";
+export {
+  SectionMenu,
+  type SectionMenuItem,
+  type SectionMenuProps,
+} from "./components/section-menu";
 export { Separator, type SeparatorProps } from "./components/separator";
 
 import { colors } from "@vtm/tokens";
