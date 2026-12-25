@@ -47,6 +47,12 @@ export {
   type SectionMenuProps,
 } from "./components/section-menu";
 export { Separator, type SeparatorProps } from "./components/separator";
+export {
+  SiteHeader,
+  type SiteHeaderLink,
+  type SiteHeaderNavItem,
+  type SiteHeaderProps,
+} from "./components/site-header";
 
 import { colors } from "@vtm/tokens";
 

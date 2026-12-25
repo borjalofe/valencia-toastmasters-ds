@@ -379,6 +379,7 @@
 
   --container-brand: 73.125rem; /* 1170px E1 @container-lg */
   --container-nav: 74.625rem; /* 1194px E1 .mainNav */
+  --site-header-height: 4rem; /* 64px sticky brand header bar */
 
   /* Elevation. Exact brand shadows; see adaptation A7 for the rest state. */
   --shadow-card: 0 3px 6px rgb(0 0 0 / 0.16), 0 3px 6px rgb(0 0 0 / 0.23);
