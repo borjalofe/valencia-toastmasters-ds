@@ -10,6 +10,7 @@ const VARIANTS = [
   { variant: "destructive", expected: "bg-destructive" },
   { variant: "outline", expected: "border-border" },
   { variant: "secondary", expected: "bg-secondary" },
+  { variant: "tertiary", expected: "bg-tertiary" },
   { variant: "ghost", expected: "hover:bg-accent" },
   { variant: "link", expected: "text-link" },
 ] as const;
@@ -31,7 +32,7 @@ describe("Button", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("renders the six variants and merges className with CVA", async () => {
+  it("renders the seven variants and merges className with CVA", async () => {
     const { container } = render(
       VARIANTS.map(({ variant }) => (
         <Button key={variant} variant={variant} className="reviewer-class">

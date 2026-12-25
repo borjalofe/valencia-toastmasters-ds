@@ -1,7 +1,15 @@
 import { expect, test } from "@playwright/test";
 import { STORYBOOK_URL } from "../../../playwright.config";
 
-const VARIANTS = ["default", "destructive", "outline", "secondary", "ghost", "link"] as const;
+const VARIANTS = [
+  "default",
+  "destructive",
+  "outline",
+  "secondary",
+  "tertiary",
+  "ghost",
+  "link",
+] as const;
 const THEMES = ["claro", "oscuro"] as const;
 
 type ButtonState = { state: string; url: string; role: "button" | "link" };

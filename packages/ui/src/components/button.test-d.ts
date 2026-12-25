@@ -2,9 +2,17 @@ import { expectTypeOf, test } from "vitest";
 
 import { Button, type ButtonProps } from "./button";
 
-test("ButtonProps accepts the six variants and four sizes", () => {
+test("ButtonProps accepts the seven variants and four sizes", () => {
   expectTypeOf<ButtonProps>().toMatchTypeOf<{
-    variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link" | null;
+    variant?:
+      | "default"
+      | "destructive"
+      | "outline"
+      | "secondary"
+      | "tertiary"
+      | "ghost"
+      | "link"
+      | null;
     size?: "default" | "sm" | "lg" | "icon" | null;
     asChild?: boolean;
     disabled?: boolean;
