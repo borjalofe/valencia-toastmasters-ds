@@ -76,6 +76,7 @@ export {
   SelectTrigger,
   SelectValue,
 } from "./components/select";
+export { StatBlock, type StatBlockProps, type StatBlockStat } from "./components/stat-block";
 export { Textarea, type TextareaProps } from "./components/textarea";
 
 export function brandColor(): string {
