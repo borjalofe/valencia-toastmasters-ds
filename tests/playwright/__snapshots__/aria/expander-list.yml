@@ -1,0 +1,8 @@
+- main:
+  - list:
+    - listitem:
+      - button "¿Cómo me hago socio?"
+    - listitem:
+      - button "¿Cuánto cuesta la cuota?"
+    - listitem:
+      - button "¿Puedo venir de invitado?"
