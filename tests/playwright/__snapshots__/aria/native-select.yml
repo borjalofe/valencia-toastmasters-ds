@@ -1,0 +1,8 @@
+- main:
+  - text: Fruta
+  - combobox "Fruta":
+    - option "Manzana" [selected]
+    - option "Banana"
+    - option "Durazno"
+  - paragraph: Elegí una fruta para el pedido.
+  - button "Confirmar"

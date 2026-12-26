@@ -125,6 +125,14 @@ export {
 } from "./components/input-otp";
 export { Label, type LabelProps, labelVariants } from "./components/label";
 export {
+  NativeSelect,
+  NativeSelectOptGroup,
+  type NativeSelectOptGroupProps,
+  NativeSelectOption,
+  type NativeSelectOptionProps,
+  type NativeSelectProps,
+} from "./components/native-select";
+export {
   RadioGroup,
   RadioGroupItem,
   type RadioGroupItemProps,
