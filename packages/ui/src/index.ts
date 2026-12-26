@@ -83,6 +83,16 @@ export {
   fieldVariants,
   useFieldControl,
 } from "./components/field";
+export {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  type FormProps,
+} from "./components/form";
 export { HeroBanner, type HeroBannerProps } from "./components/hero-banner";
 export { Input, type InputProps } from "./components/input";
 export { Label, type LabelProps, labelVariants } from "./components/label";
