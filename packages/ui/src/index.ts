@@ -57,6 +57,7 @@ export {
 import { colors } from "@vtm/tokens";
 
 export { Button, type ButtonProps, buttonVariants } from "./components/button";
+export { Callout, type CalloutProps, calloutVariants } from "./components/callout";
 export { Checkbox, type CheckboxProps } from "./components/checkbox";
 export { HeroBanner, type HeroBannerProps } from "./components/hero-banner";
 export { Input, type InputProps } from "./components/input";
