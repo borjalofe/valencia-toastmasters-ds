@@ -1,0 +1,5 @@
+- main:
+  - text: Correo electrónico
+  - textbox "Correo electrónico":
+    - /placeholder: nombre@ejemplo.com
+  - paragraph: Lo usamos solo para avisarte cuando cambia la sala de la reunión.
