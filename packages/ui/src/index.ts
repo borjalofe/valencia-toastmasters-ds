@@ -64,6 +64,25 @@ export {
   type ExpanderListItem,
   type ExpanderListProps,
 } from "./components/expander-list";
+export {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  type FieldErrorEntry,
+  type FieldErrorProps,
+  FieldGroup,
+  FieldLabel,
+  type FieldLabelProps,
+  FieldLegend,
+  type FieldOrientation,
+  type FieldProps,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle,
+  fieldVariants,
+  useFieldControl,
+} from "./components/field";
 export { HeroBanner, type HeroBannerProps } from "./components/hero-banner";
 export { Input, type InputProps } from "./components/input";
 export { Label, type LabelProps, labelVariants } from "./components/label";
