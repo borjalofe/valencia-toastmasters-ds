@@ -95,6 +95,22 @@ export {
 } from "./components/form";
 export { HeroBanner, type HeroBannerProps } from "./components/hero-banner";
 export { Input, type InputProps } from "./components/input";
+export {
+  InputGroup,
+  InputGroupAddon,
+  type InputGroupAddonProps,
+  InputGroupButton,
+  type InputGroupButtonProps,
+  InputGroupInput,
+  type InputGroupInputProps,
+  type InputGroupProps,
+  InputGroupText,
+  InputGroupTextarea,
+  type InputGroupTextareaProps,
+  type InputGroupTextProps,
+  inputGroupAddonVariants,
+  inputGroupButtonVariants,
+} from "./components/input-group";
 export { Label, type LabelProps, labelVariants } from "./components/label";
 export {
   RadioGroup,
