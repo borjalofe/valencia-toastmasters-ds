@@ -111,6 +111,18 @@ export {
   inputGroupAddonVariants,
   inputGroupButtonVariants,
 } from "./components/input-group";
+export {
+  InputOTP,
+  InputOTPGroup,
+  type InputOTPGroupProps,
+  type InputOTPProps,
+  InputOTPSeparator,
+  type InputOTPSeparatorProps,
+  InputOTPSlot,
+  type InputOTPSlotProps,
+  REGEXP_ONLY_DIGITS,
+  REGEXP_ONLY_DIGITS_AND_CHARS,
+} from "./components/input-otp";
 export { Label, type LabelProps, labelVariants } from "./components/label";
 export {
   RadioGroup,
