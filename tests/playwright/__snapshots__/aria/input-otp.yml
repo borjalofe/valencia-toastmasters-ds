@@ -1,0 +1,4 @@
+- main:
+  - textbox "Código de verificación"
+  - paragraph: Código de 6 dígitos.
+  - button "Verificar"
