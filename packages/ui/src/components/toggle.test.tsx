@@ -92,6 +92,15 @@ describe("Toggle", () => {
     expect(screen.queryByRole("img")).toBeNull();
   });
 
+  it("rejects a toggle without children and without aria-label at the type level", () => {
+    const nameless = (
+      // @ts-expect-error: a Toggle without children requires aria-label.
+      <Toggle />
+    );
+
+    expect(nameless).toBeDefined();
+  });
+
   it("has no accessible violations", async () => {
     const { container } = render(
       <div>
