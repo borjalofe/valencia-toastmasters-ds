@@ -1,0 +1,48 @@
+# toggle-group
+
+Issue #40 (gate-key M4-09, `epic:forms`), milestone v1.3 Formularios, depende de M1-01, M1-06, M1-13, M4-08. Rama `issue/40-toggle-group`.
+Rutas: `packages/ui/src/components/toggle-group.tsx`, `toggle-group.stories.tsx`, `toggle-group.test.tsx`, `packages/ui/src/index.ts`, `packages/ui/package.json`, `tests/playwright/a11y/toggle-group.spec.ts`, `tests/playwright/keyboard/toggle-group.spec.ts`, `tests/playwright/visual/toggle-group.spec.ts`, `tests/playwright/__snapshots__/aria/toggle-group.yml`, `tests/playwright/__snapshots__/visual/toggle-group-*.png`, `docs/components.md`.
+
+## Specs
+
+- S1: «`packages/ui/src/components/toggle-group.tsx` sobre `@radix-ui/react-toggle-group`: `ToggleGroup` y `ToggleGroupItem`, con las variantes `variant` (`default`, `outline`) y `size` (`sm`, `default`, `lg`) heredadas de `toggleVariants` de M4-08. `type="single"` usa `value: string` con `onValueChange: (value: string) => void` y `type="multiple"` usa `value: string[]`; prop `spacing` (0 por defecto) que, en 0, une los ítems con `--radius-md` sólo en los extremos y deja sin radio a los del medio, y con un valor mayor los separa conservando los cuatro radios. `role="group"` con `aria-label` obligatorio en el tipo. Radix es dueño del roving tabindex: sólo el ítem activo lleva `tabindex="0"` y las flechas mueven foco y selección; el componente no agrega `onKeyDown`. `data-slot` en `toggle-group` y `toggle-group-item`. Tokens: `--accent` y `--accent-foreground` (pulsado), `--input` (borde de `outline`), `--ring` (foco de 3 px con offset de 2 px), `--muted` y `--muted-foreground` (deshabilitado), `--border` (separación entre ítems unidos). Exportado desde `packages/ui/src/index.ts`.»
+- S2: «No implementa selección exclusiva de opciones de formulario: eso es `radio-group` de M2. No agrega navegación por teclado propia ni `onKeyDown`. No agrupa acciones sin estado (`button-group`, M4-10). No reimplementa `Toggle`: reutiliza sus variantes.»
+- S3: «1. `packages/ui/src/components/toggle-group.tsx` exporta `ToggleGroup` y `ToggleGroupItem` con su `data-slot`, re-exportados desde `packages/ui/src/index.ts`, y la raíz tiene `role="group"` con el nombre accesible del `aria-label`.»
+- S4: «2. `type="single"`: un click selecciona un ítem y deselecciona el anterior, sólo un ítem queda con `aria-pressed="true"` y `onValueChange` recibe el valor nuevo; un segundo click sobre el mismo ítem llama `onValueChange("")`.»
+- S5: «3. `type="multiple"`: dos clicks en ítems distintos dejan dos ítems con `aria-pressed="true"` y `onValueChange` recibe el array con los dos valores.»
+- S6: «4. Un solo tab stop: el test cuenta `[tabindex="0"]` dentro del grupo y el resultado es exactamente 1; un `Tab` entra al grupo y el siguiente sale al control posterior.»
+- S7: «5. `ArrowRight` y `ArrowDown` mueven el foco al ítem siguiente, `ArrowLeft` y `ArrowUp` al anterior, `Home` y `End` al primero y al último, y `Enter` y `Space` alternan el ítem enfocado.»
+- S8: «6. Con `disabled` en el grupo cada ítem queda con `disabled` y las flechas no cambian la selección.»
+- S9: «7. Con `spacing={0}` el primer ítem conserva el radio del lado inicial, el último el del lado final y los del medio no tienen radio; con `spacing={4}` cada ítem conserva sus cuatro radios.»
+- S10: «8. El test unitario cierra con `expect(await axe(container)).toHaveNoViolations()`.»
+- S11: «9. El contrato de controles de `toggle-group.stories.tsx` cumple CSF3: cada prop pública listada tiene `argTypes` con `control`, `options` cuando corresponde y `description` en español, `args` con valor por defecto, una story por variante documentada, tema claro y oscuro por toolbar global, y `parameters.docs.description.component` en español; `argTypes` de `type` (`control: "select"`, `options: ["single", "multiple"]`), `variant` y `size` (`control: "select"`), `spacing` (`control: "number"`) y `disabled` (`control: "boolean"`); stories `Simple`, `Multiple`, `Unido`, `Deshabilitado`.»
+- S12: «10. `tests/playwright/a11y/toggle-group.spec.ts` corre axe con los tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` y `wcag22aa` con `violations` vacío, deja `tests/playwright/__snapshots__/aria/toggle-group.yml` y los goldens `tests/playwright/__snapshots__/visual/toggle-group-single-light.png`, `toggle-group-single-dark.png`, `toggle-group-multiple-light.png` y `toggle-group-multiple-dark.png` con `maxDiffPixelRatio: 0`.»
+- S13: «11. `tests/playwright/keyboard/toggle-group.spec.ts` entra al grupo con un solo `Tab`, recorre con `ArrowRight`, alterna con `Space`, comprueba `aria-pressed` en el ítem enfocado y sale con `Tab` sin trampa de foco.»
+- S14: «12. `docs/components.md` tiene la fila de `toggle-group` con `@radix-ui/react-toggle-group` como primitivo, variantes de `type`, `variant`, `size` y `spacing`, tokens y suite que lo cubre.»
+- S15: «Evidencia esperada: Salida de `pnpm vitest run packages/ui/src/components/toggle-group.test.tsx` con su conteo, salida de las tres corridas de Playwright, rutas de `tests/playwright/__snapshots__/aria/toggle-group.yml` y de los cuatro png, el conteo de `[tabindex="0"]` dentro del grupo y el diff de `docs/components.md`.»
+- S16: «Documentación: La story es la documentación viva con `parameters.docs.description.component` en español, que explica la diferencia entre `type="single"` y `type="multiple"`, el roving tabindex y el efecto de `spacing`. Se agrega la fila de `toggle-group` en `docs/components.md`.»
+- S17: «Validación: - `pnpm vitest run packages/ui/src/components/toggle-group.test.tsx` → exit 0, todos los casos en verde y `expect(await axe(container)).toHaveNoViolations()` sin violaciones.
+- `pnpm playwright test --project=a11y tests/playwright/a11y/toggle-group.spec.ts` → exit 0, axe con tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` y `wcag22aa`, `violations` vacío.
+- `pnpm playwright test --project=visual tests/playwright/a11y/toggle-group.spec.ts` → exit 0, goldens de `tests/playwright/__snapshots__/visual/` con `maxDiffPixelRatio: 0` sin diferencias.
+- `pnpm playwright test --project=keyboard tests/playwright/keyboard/toggle-group.spec.ts` → exit 0, recorrido de teclado completo.
+- `pnpm tsc --noEmit` → exit 0.
+- `pnpm biome ci` → exit 0.
+- `pnpm storybook build` → exit 0 y el story id de `toggle-group` presente en `apps/storybook/storybook-static/index.json`.»
+
+## Tasks
+
+- T1 — `@radix-ui/react-toggle-group` en `packages/ui/package.json`, `ToggleGroup` y `ToggleGroupItem` con `data-slot`, `role="group"`, `aria-label` obligatorio, variantes heredadas de `toggleVariants`, `spacing` y re-exports (S1–S3).
+- T2 — Stories `Simple`, `Multiple`, `Unido`, `Deshabilitado` con `argTypes` en español (S11).
+- T3 — Vitest de selección simple y múltiple, tab stop único, teclado, `disabled`, `spacing` y `axe` (S4–S10).
+- T4 — Specs Playwright a11y, teclado y visual, ARIA y cuatro goldens (S12, S13).
+- T5 — Fila en `docs/components.md` (S14, S15).
+- T6 — Validación completa, commit, push y PR con `Closes #40` (S16).
+
+## Log
+
+- L1 (humano): «continúa» (tras cerrar #39 con la fusión del PR #154).
+- L2 (implementación y unitarios): `toggle-group.tsx` implementa `ToggleGroup` y `ToggleGroupItem` sobre `@radix-ui/react-toggle-group` con `"use client"` (el build de Next lo detectó en la primera corrida de Playwright), estado controlado o no para single y multiple, `role="group"`, `aria-label` obligatorio en el tipo, `data-slot`, `spacing` con `gap` y radios importantes en los extremos cuando es 0, y `aria-pressed`/`role="button"` limpiando el `aria-checked` de Radix. `pnpm vitest run packages/ui/src/components/toggle-group.test.tsx` → exit 0, 1 archivo, 10 tests pasados, sin errores de tipo; cubre S1, S3–S10. El test unitario se escribió después de explorar la API de Radix, así que no hubo rojo previo observable; la primera corrida verde fue la evidencia de comportamiento.
+- L3 (a11y): `pnpm playwright test --project=a11y tests/playwright/a11y/toggle-group.spec.ts` → exit 0, 7 tests pasados; axe con tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` y `wcag22aa` y `violations: 0` en `simple`, `multiple`, `unido` y `deshabilitado`; `tests/playwright/__snapshots__/aria/toggle-group.yml` escrito con el árbol de roles y botones pulsados; `[tabindex="0"]` dentro del grupo = 1; alturas renderizadas sm/default/lg = 44/44/44 px; cubre S3, S6, S10–S12, S15.
+- L4 (teclado): `pnpm playwright test --project=keyboard tests/playwright/keyboard/toggle-group.spec.ts` → exit 0, 1 test pasado: `Tab` entra en una parada al primer ítem, `ArrowRight` mueve el foco, `Space` alterna `aria-pressed` en `Cursiva` y apaga `Negrita`, y `Tab` sale a `Aplicar`; cubre S7 y S13.
+- L5 (visual): `pnpm playwright:visual:docker tests/playwright/visual/toggle-group.spec.ts --update-snapshots` generó `tests/playwright/__snapshots__/visual/toggle-group-single-light.png`, `toggle-group-single-dark.png`, `toggle-group-multiple-light.png` y `toggle-group-multiple-dark.png`; la corrida de verificación `pnpm playwright:visual:docker tests/playwright/visual/toggle-group.spec.ts` → exit 0, 4 tests pasados con `maxDiffPixelRatio: 0`; radios calculados en navegador: spacing 0 deja 3.2 px sólo en las cuatro esquinas exteriores y 0 en el medio, spacing 4 deja 3.2 px en las cuatro esquinas de cada ítem; cubre S9, S12 y S15.
+- L6 (build, tipos, lint y docs): `pnpm storybook build` → exit 0 y `forms-togglegroup--{docs,simple,multiple,unido,deshabilitado}` en `apps/storybook/storybook-static/index.json`; `pnpm tsc --noEmit` → exit 0; `pnpm biome ci --diagnostic-level=error` → exit 0; `docs/components.md` gana la fila `toggle-group` con primitivo, variantes de `type`/`variant`/`size`/`spacing`, tokens y suites; cubre S11, S14 y S16. Sin commit ni PR (pedido del padre).

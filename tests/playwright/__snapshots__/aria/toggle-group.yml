@@ -1,0 +1,6 @@
+- main:
+  - group "Formato de texto":
+    - button "Negrita" [pressed]
+    - button "Cursiva"
+    - button "Subrayado"
+  - button "Aplicar"
