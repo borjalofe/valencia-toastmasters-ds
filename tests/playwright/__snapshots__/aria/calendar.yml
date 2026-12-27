@@ -1,0 +1,85 @@
+- main:
+  - navigation "Barra de navegación":
+    - button "Ir al mes anterior":
+      - img
+    - button "Ir al mes siguiente":
+      - img
+  - status: enero de 2026
+  - grid "enero 2026":
+    - rowgroup:
+      - row "lunes, 29 de diciembre de 2025 martes, 30 de diciembre de 2025 miércoles, 31 de diciembre de 2025 jueves, 1 de enero de 2026 viernes, 2 de enero de 2026 sábado, 3 de enero de 2026 domingo, 4 de enero de 2026":
+        - gridcell "lunes, 29 de diciembre de 2025":
+          - button "lunes, 29 de diciembre de 2025": "29"
+        - gridcell "martes, 30 de diciembre de 2025":
+          - button "martes, 30 de diciembre de 2025": "30"
+        - gridcell "miércoles, 31 de diciembre de 2025":
+          - button "miércoles, 31 de diciembre de 2025": "31"
+        - gridcell "jueves, 1 de enero de 2026":
+          - button "jueves, 1 de enero de 2026": "1"
+        - gridcell "viernes, 2 de enero de 2026":
+          - button "viernes, 2 de enero de 2026": "2"
+        - gridcell "sábado, 3 de enero de 2026":
+          - button "sábado, 3 de enero de 2026": "3"
+        - gridcell "domingo, 4 de enero de 2026":
+          - button "domingo, 4 de enero de 2026": "4"
+      - row "lunes, 5 de enero de 2026 martes, 6 de enero de 2026 miércoles, 7 de enero de 2026 Hoy, jueves, 8 de enero de 2026 viernes, 9 de enero de 2026 sábado, 10 de enero de 2026 domingo, 11 de enero de 2026":
+        - gridcell "lunes, 5 de enero de 2026":
+          - button "lunes, 5 de enero de 2026": "5"
+        - gridcell "martes, 6 de enero de 2026":
+          - button "martes, 6 de enero de 2026": "6"
+        - gridcell "miércoles, 7 de enero de 2026":
+          - button "miércoles, 7 de enero de 2026": "7"
+        - gridcell "Hoy, jueves, 8 de enero de 2026":
+          - button "Hoy, jueves, 8 de enero de 2026": "8"
+        - gridcell "viernes, 9 de enero de 2026":
+          - button "viernes, 9 de enero de 2026": "9"
+        - gridcell "sábado, 10 de enero de 2026":
+          - button "sábado, 10 de enero de 2026": "10"
+        - gridcell "domingo, 11 de enero de 2026":
+          - button "domingo, 11 de enero de 2026": "11"
+      - row "lunes, 12 de enero de 2026 martes, 13 de enero de 2026 miércoles, 14 de enero de 2026 jueves, 15 de enero de 2026, seleccionado viernes, 16 de enero de 2026 sábado, 17 de enero de 2026 domingo, 18 de enero de 2026":
+        - gridcell "lunes, 12 de enero de 2026":
+          - button "lunes, 12 de enero de 2026": "12"
+        - gridcell "martes, 13 de enero de 2026":
+          - button "martes, 13 de enero de 2026": "13"
+        - gridcell "miércoles, 14 de enero de 2026":
+          - button "miércoles, 14 de enero de 2026": "14"
+        - gridcell "jueves, 15 de enero de 2026, seleccionado" [selected]:
+          - button "jueves, 15 de enero de 2026, seleccionado": "15"
+        - gridcell "viernes, 16 de enero de 2026":
+          - button "viernes, 16 de enero de 2026": "16"
+        - gridcell "sábado, 17 de enero de 2026":
+          - button "sábado, 17 de enero de 2026": "17"
+        - gridcell "domingo, 18 de enero de 2026":
+          - button "domingo, 18 de enero de 2026": "18"
+      - row "lunes, 19 de enero de 2026 martes, 20 de enero de 2026 miércoles, 21 de enero de 2026 jueves, 22 de enero de 2026 viernes, 23 de enero de 2026 sábado, 24 de enero de 2026 domingo, 25 de enero de 2026":
+        - gridcell "lunes, 19 de enero de 2026":
+          - button "lunes, 19 de enero de 2026": "19"
+        - gridcell "martes, 20 de enero de 2026":
+          - button "martes, 20 de enero de 2026": "20"
+        - gridcell "miércoles, 21 de enero de 2026":
+          - button "miércoles, 21 de enero de 2026": "21"
+        - gridcell "jueves, 22 de enero de 2026":
+          - button "jueves, 22 de enero de 2026": "22"
+        - gridcell "viernes, 23 de enero de 2026":
+          - button "viernes, 23 de enero de 2026": "23"
+        - gridcell "sábado, 24 de enero de 2026":
+          - button "sábado, 24 de enero de 2026": "24"
+        - gridcell "domingo, 25 de enero de 2026":
+          - button "domingo, 25 de enero de 2026": "25"
+      - row "lunes, 26 de enero de 2026 martes, 27 de enero de 2026 miércoles, 28 de enero de 2026 jueves, 29 de enero de 2026 viernes, 30 de enero de 2026 sábado, 31 de enero de 2026 domingo, 1 de febrero de 2026":
+        - gridcell "lunes, 26 de enero de 2026":
+          - button "lunes, 26 de enero de 2026": "26"
+        - gridcell "martes, 27 de enero de 2026":
+          - button "martes, 27 de enero de 2026": "27"
+        - gridcell "miércoles, 28 de enero de 2026":
+          - button "miércoles, 28 de enero de 2026": "28"
+        - gridcell "jueves, 29 de enero de 2026":
+          - button "jueves, 29 de enero de 2026": "29"
+        - gridcell "viernes, 30 de enero de 2026":
+          - button "viernes, 30 de enero de 2026": "30"
+        - gridcell "sábado, 31 de enero de 2026":
+          - button "sábado, 31 de enero de 2026": "31"
+        - gridcell "domingo, 1 de febrero de 2026":
+          - button "domingo, 1 de febrero de 2026": "1"
+  - button "Confirmar"

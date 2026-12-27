@@ -27,6 +27,12 @@ export {
   type BreadcrumbSeparatorProps,
 } from "./components/breadcrumb";
 export {
+  Calendar,
+  CalendarDayButton,
+  type CalendarDayButtonProps,
+  type CalendarProps,
+} from "./components/calendar";
+export {
   Card,
   CardContent,
   type CardContentProps,
