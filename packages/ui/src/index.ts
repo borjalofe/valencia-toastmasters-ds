@@ -59,6 +59,14 @@ export {
   type SiteHeaderNavItem,
   type SiteHeaderProps,
 } from "./components/site-header";
+export {
+  Slider,
+  type SliderProps,
+  SliderRange,
+  SliderThumb,
+  type SliderThumbProps,
+  SliderTrack,
+} from "./components/slider";
 
 import { colors } from "@vtm/tokens";
 

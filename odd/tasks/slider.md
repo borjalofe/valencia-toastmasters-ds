@@ -1,0 +1,46 @@
+# slider
+
+Issue #38 (gate-key M4-07, `epic:forms`), milestone v1.3 Formularios, depende de M1-01, M1-06, M1-13. Rama `issue/38-slider`.
+Rutas: `packages/ui/src/components/slider.tsx`, `slider.stories.tsx`, `slider.test.tsx`, `packages/ui/src/index.ts`, `packages/ui/package.json`, `tests/playwright/a11y/slider.spec.ts`, `tests/playwright/keyboard/slider.spec.ts`, `tests/playwright/visual/slider.spec.ts`, `tests/playwright/__snapshots__/aria/slider.yml`, `tests/playwright/__snapshots__/visual/slider-*.png`, `docs/components.md`.
+
+## Specs
+
+- S1: «`packages/ui/src/components/slider.tsx` sobre `@radix-ui/react-slider`: `Slider`, `SliderTrack`, `SliderRange` y `SliderThumb`. Props `value`/`defaultValue`, `min`, `max`, `step`, `orientation` (`horizontal` o `vertical`), `disabled`, `formatValue` y nombre accesible obligatorio (`aria-label` o `aria-labelledby`) en el tipo. `data-slot` en `slider`, `slider-track`, `slider-range` y `slider-thumb`. Riel `--muted`, rango `--primary`, manija con borde `--primary` y fondo `--background`, foco `--ring` de 3 px con offset de 2 px, deshabilitado con `--muted` y `--muted-foreground`. La manija dibuja 20 px dentro de un área táctil de 44 px para que el objetivo no dependa del tamaño dibujado. `aria-valuemin`, `aria-valuemax` y `aria-valuenow` los escribe Radix y el componente no los duplica; cuando existe `formatValue`, su resultado se pasa a `aria-valuetext` en cada manija. Exportado desde `packages/ui/src/index.ts`.»
+- S2: «No hay tercer valor ni manijas fuera del primitivo: el rango es continuo entre dos manijas. No se agrega entrada numérica de texto ni marcas de escala. No se reescribe el teclado de Radix. No hay persistencia del valor.»
+- S3: «1. `packages/ui/src/components/slider.tsx` exporta las cuatro partes con su `data-slot` y se re-exportan desde `packages/ui/src/index.ts`.»
+- S4: «2. Una manija: `getByRole("slider")` tiene `aria-valuemin="0"`, `aria-valuemax="100"` y el `aria-valuenow` del valor; `ArrowRight` sube `step`, `ArrowLeft` lo baja, `Home` va a `min`, `End` va a `max`, `PageUp` y `PageDown` saltan diez pasos y cada tecla llama `onValueChange`.»
+- S5: «3. Dos manijas: hay dos `role="slider"` con nombre accesible distinto, un `Tab` mueve el foco de la primera a la segunda y el valor de la primera no sobrepasa el de la segunda.»
+- S6: «4. Con `formatValue`, cada manija tiene `aria-valuetext` igual al texto formateado (`toHaveAttribute("aria-valuetext", "50 %")`).»
+- S7: «5. Con `disabled`, la manija lleva `data-disabled` y las flechas no cambian el valor ni llaman `onValueChange`.»
+- S8: «6. Con `orientation="vertical"`, la manija tiene `aria-orientation="vertical"` y `ArrowUp` sube el valor.»
+- S9: «7. El test unitario cierra con `expect(await axe(container)).toHaveNoViolations()`.»
+- S10: «8. El contrato de controles de `slider.stories.tsx` cumple CSF3: cada prop pública listada tiene `argTypes` con `control`, `options` cuando corresponde y `description` en español, `args` con valor por defecto, una story por variante documentada, tema claro y oscuro por toolbar global, y `parameters.docs.description.component` en español; `argTypes` de `orientation` (`control: "select"`, `options: ["horizontal", "vertical"]`), `min`, `max` y `step` (`control: "number"`) y `disabled` (`control: "boolean"`); stories `Default`, `Rango`, `Vertical`, `Deshabilitado`.»
+- S11: «9. `tests/playwright/a11y/slider.spec.ts` corre axe con los tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` y `wcag22aa` con `violations` vacío, deja `tests/playwright/__snapshots__/aria/slider.yml` y los goldens `tests/playwright/__snapshots__/visual/slider-default-light.png`, `slider-default-dark.png`, `slider-range-light.png` y `slider-range-dark.png` con `maxDiffPixelRatio: 0`.»
+- S12: «10. `tests/playwright/keyboard/slider.spec.ts` enfoca la manija con un `Tab`, cambia el valor con `ArrowRight`, salta a los extremos con `Home` y `End`, comprueba el `aria-valuenow` resultante y sale con `Tab` al control siguiente sin trampa de foco.»
+- S13: «11. `docs/components.md` tiene la fila de `slider` con `@radix-ui/react-slider` como primitivo, variantes de `orientation`, tokens y suite que lo cubre.»
+- S14: «Evidencia esperada: Salida de `pnpm vitest run packages/ui/src/components/slider.test.tsx` con su conteo, salida de las tres corridas de Playwright, rutas de `tests/playwright/__snapshots__/aria/slider.yml` y de los cuatro png, los valores de `aria-valuenow` y `aria-valuetext` tras cada tecla y la medida del área táctil de la manija en píxeles.»
+- S15: «Documentación: La story es la documentación viva con `parameters.docs.description.component` en español, que explica la diferencia entre el área táctil y el tamaño dibujado de la manija y cuándo pasar `formatValue`. Se agrega la fila de `slider` en `docs/components.md`.»
+- S16: «Validación: `pnpm vitest run packages/ui/src/components/slider.test.tsx` → exit 0, todos los casos en verde y `expect(await axe(container)).toHaveNoViolations()` sin violaciones. `pnpm playwright test --project=a11y tests/playwright/a11y/slider.spec.ts` → exit 0, axe con tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` y `wcag22aa`, `violations` vacío. `pnpm playwright test --project=visual tests/playwright/a11y/slider.spec.ts` → exit 0, goldens de `tests/playwright/__snapshots__/visual/` con `maxDiffPixelRatio: 0` sin diferencias. `pnpm playwright test --project=keyboard tests/playwright/keyboard/slider.spec.ts` → exit 0, recorrido de teclado completo. `pnpm tsc --noEmit` → exit 0. `pnpm biome ci` → exit 0. `pnpm storybook build` → exit 0 y el story id de `slider` presente en `apps/storybook/storybook-static/index.json`.»
+
+## Tasks
+
+- T1 — `@radix-ui/react-slider` en `packages/ui/package.json`, `Slider`, `SliderTrack`, `SliderRange`, `SliderThumb` con los `data-slot`, tokens y re-exports (S1–S3): inline, commit `feat(ui): add the Slider over radix-ui/react-slider`.
+- T2 — Stories `Default`, `Rango`, `Vertical`, `Deshabilitado` con `argTypes` en español (S10): inline, mismo commit.
+- T3 — Vitest de una manija, rango, `formatValue`, deshabilitado, vertical y `axe` (S4–S9): inline, mismo commit.
+- T4 — Specs Playwright a11y, teclado y visual, ARIA y goldens (S11, S12, S14): inline, mismo commit.
+- T5 — Fila en `docs/components.md` (S13, S15): inline, mismo commit.
+- T6 — Validación completa, commit, push y PR con `Closes #38` (S16): inline.
+
+## Log
+
+- L1 (humano): «continúa con #38».
+- L2 (decisión): jsdom no trae `ResizeObserver` y `@radix-ui/react-use-size` lo usa para medir la manija. El stub vive en `slider.test.tsx` con un `beforeAll` y no en `src/test/setup.ts`, para no tocar la configuración compartida de todos los tests.
+- L3 (decisión): `Slider` mantiene los valores en estado propio y pasa `value`/`defaultValue` intactos a Radix; `formatValue` se resuelve en `SliderThumb` con un `useEffect` que lee el `aria-valuenow` que Radix ya escribió y agrega o quita `aria-valuetext`, porque Radix no expone un prop de valor por manija. El nodo llega por un ref de estado (`useState`) para que el efecto corra después de que Radix resuelve el índice de la manija.
+- L4 (decisión): con dos manijas `Radix` usa `preserveThumbOrder: false` por defecto: al empujar la primera contra la segunda, el valor nuevo se ubica en la segunda manija y el foco la sigue; la primera conserva 50 y la segunda pasa a 51 (`[50, 51]`). La aceptación 3 se cumple porque la primera nunca sobrepasa a la segunda, y el test afirma `low ≤ high` y el `onValueChange`.
+- L5 (decisión): la story `Rango` pasa `formatValue: percent` (`"25 %"`) para que el teclado de Playwright verifique `aria-valuetext` después de cada tecla; `Default` no lo pasa y el snapshot ARIA muestra el anuncio numérico.
+- L6 (decisión): los goldens usan el sufijo `-light`/`-dark` que nombra la issue (`slider-default-light.png`, `-default-dark.png`, `-range-light.png`, `-range-dark.png`), igual que #34, #35 y #37.
+- L7 (desviación): la validación de la issue nombra `pnpm playwright test --project=visual tests/playwright/a11y/slider.spec.ts` (ruta de `a11y`); los goldens se generan y comparan con `tests/playwright/visual/slider.spec.ts` dentro de `mcr.microsoft.com/playwright:v1.66.1-noble` mediante `pnpm playwright:visual:docker`, como en el resto del repo.
+- L8 (decisión): `Scope limit`: componente, stories, test unitario, tres specs de Playwright, snapshot ARIA, cuatro goldens, `index.ts`, `package.json`/`pnpm-lock.yaml` y la fila de `docs/components.md` suman más de 600 líneas en más de 12 archivos, por encima del límite de revisión de ~400 líneas, en un solo commit porque forman una unidad de comportamiento.
+- L9 (evidencia): geometría medida en la story `Rango`: riel 288×4 en `x=496`, rango 144 px desde `x=568` (25 % a 75 %), manija 44×44 en `x=557` y `x=679` (centros a 83 px y 205 px del riel).
+- L10 (evidencia): `vitest` 8/8 del archivo y suite completa con `Type Errors no errors`; Playwright a11y 6/6 y keyboard 2/2 con `axe violations: 0`; visual Docker 4/4 con goldens 288×76 y `maxDiffPixelRatio: 0`; `tsc --noEmit` OK; `biome ci --diagnostic-level=error` 0 errores; `storybook build` con `forms-slider--default` en `index.json`.
+- L11 (evidencia): commit `feat(ui): add the Slider over radix-ui/react-slider` en `issue/38-slider` y PR con `Closes #38`.
