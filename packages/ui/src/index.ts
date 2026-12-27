@@ -163,6 +163,7 @@ export {
 } from "./components/select";
 export { StatBlock, type StatBlockProps, type StatBlockStat } from "./components/stat-block";
 export { Textarea, type TextareaProps } from "./components/textarea";
+export { Toggle, type ToggleProps, toggleVariants } from "./components/toggle";
 
 export function brandColor(): string {
   return colors.brand;
