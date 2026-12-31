@@ -62,6 +62,10 @@ GitHub secrets and never in the repository; the Netlify project is not linked to
 The site stays private in Netlify, and `@vtm/ui` and `@vtm/tokens` are not published to
 any registry.
 
+A step named `Check the Netlify values` runs before the install and the build: when either
+value is empty it fails with an `::error::` annotation that names the missing one, so
+`Deploy to Netlify` never reaches the CLI with an empty `--site`.
+
 The project is created once from a machine, not from CI:
 
 ```bash
