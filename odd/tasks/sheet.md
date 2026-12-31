@@ -21,13 +21,13 @@ Branch: `issue/44-sheet`, desde `main` en `dbd0ba7`. Documento de sesión: el is
 
 ## Tasks
 
-| Id  | Specs              | Ruta                                                                                  | Commit    |
-| --- | ------------------ | ------------------------------------------------------------------------------------- | --------- |
-| T1  | S1, S2, S6         | Componente `sheet.tsx`, export en `index.ts`, keyframes `vtm-sheet-*` en `tokens.css` | `4f4e91e` |
-| T2  | S1, S4, S5, S7, S8 | `sheet.test.tsx` (9 tests) y `sheet.test-d.ts` (2 type tests)                         | `4f4e91e` |
-| T3  | S9                 | `sheet.stories.tsx` (`Derecha`, `Izquierda`, `Inferior`, `Navegacion`)                | `4eb1202` |
-| T4  | S3, S10, S11       | Specs de Playwright, `sheet.yml` y los cuatro goldens                                 | `4eb1202` |
-| T5  | S12                | Fila en `docs/components.md` y este documento                                         | `4eb1202` |
+| Id  | Specs              | Ruta                                                                                  | Commit                                                                               |
+| --- | ------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| T1  | S1, S2, S6         | Componente `sheet.tsx`, export en `index.ts`, keyframes `vtm-sheet-*` en `tokens.css` | `4f4e91e`                                                                            |
+| T2  | S1, S4, S5, S7, S8 | `sheet.test.tsx` (9 tests) y `sheet.test-d.ts` (2 type tests)                         | `4f4e91e`                                                                            |
+| T3  | S9                 | `sheet.stories.tsx` (`Derecha`, `Izquierda`, `Inferior`, `Navegacion`)                | 2.º commit de la rama (`odd/tasks/sheet.md`, ver `git log -1 -- odd/tasks/sheet.md`) |
+| T4  | S3, S10, S11       | Specs de Playwright, `sheet.yml` y los cuatro goldens                                 | 2.º commit de la rama (`odd/tasks/sheet.md`, ver `git log -1 -- odd/tasks/sheet.md`) |
+| T5  | S12                | Fila en `docs/components.md` y este documento                                         | 2.º commit de la rama (`odd/tasks/sheet.md`, ver `git log -1 -- odd/tasks/sheet.md`) |
 
 ## Log
 
@@ -41,4 +41,4 @@ Branch: `issue/44-sheet`, desde `main` en `dbd0ba7`. Documento de sesión: el is
 - **L8** (desvío de validación): el issue propone `pnpm playwright test --project=visual tests/playwright/a11y/sheet.spec.ts`, pero el proyecto `visual` del repo selecciona `tests/playwright/visual/**`; los goldens viven en `tests/playwright/visual/sheet.spec.ts` y las mediciones de geometría quedaron en `tests/playwright/a11y/sheet.spec.ts`.
 - **L9** (checks locales): `pnpm tsc --noEmit` exit 0; `pnpm biome ci` exit 0 (305 archivos, 166 warnings, 1 info); `pnpm vitest run` 322 tests en verde (45 archivos); `pnpm --filter @vtm/storybook build` exit 0 con `overlays-sheet--derecha`, `--izquierda`, `--inferior` y `--navegacion` en `apps/storybook/storybook-static/index.json`.
 - **L10** (envío): dos commits en `issue/44-sheet`; PR abierto contra `main` con `Closes #44`.
-- L11 (slice): 661 líneas en `ec471bf` (componente, tokens, export y tests) y 427 en `4eb1202` (stories, Playwright, snapshots, docs y este documento); total 1088 líneas en dos commits.
+- L11 (slice): 661 líneas en `ec471bf` (componente, tokens, export y tests) y 427 en el segundo commit (stories, Playwright, snapshots, docs y este documento); total 1088 líneas en dos commits.
