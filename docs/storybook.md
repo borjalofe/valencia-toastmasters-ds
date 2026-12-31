@@ -1,9 +1,10 @@
 # Storybook and the control contract
 
-Storybook lives in `apps/storybook` and runs only locally: `pnpm storybook` serves
+Storybook lives in `apps/storybook`: `pnpm storybook` serves
 http://localhost:6006 and `pnpm storybook build` writes the static build in
-`apps/storybook/storybook-static` (gitignored, never published; see
-`docs/adr/0003-storybook-local.md`).
+`apps/storybook/storybook-static` (gitignored). CI builds it to prove the configuration
+compiles, and a published release deploys it to Netlify as the internal review
+catalog; the decision is in `docs/adr/0008-storybook-publicado.md`.
 
 The stories it shows live in `packages/ui/src/**/*.stories.@(ts|tsx)`. The Storybook
 app adds `apps/storybook/stories/smoke.stories.tsx` and the reviewer guide
@@ -44,6 +45,34 @@ CI enforces the contract against the static build, never against the dev server:
 The reviewer guide page `apps/storybook/src/GuiaDeRevisores.mdx` explains the
 contract below inside Storybook, and `docs/components.md` tracks which components
 already have a story and the checks that go with it.
+
+## Published catalog
+
+`.github/workflows/deploy-storybook.yml` publishes the catalog on
+`release: types: [published]` and on nothing else: a merge to `main` deploys nothing.
+The job checks out the release tag, runs `pnpm install --frozen-lockfile` at the
+repository root, runs `pnpm storybook build` and uploads
+`apps/storybook/storybook-static` with `pnpm exec netlify deploy --prod`. The install
+has to run at the root because `apps/storybook` pulls `@vtm/tokens` and `@vtm/ui`
+through `workspace:*`.
+
+The job reads two repository secrets: `NETLIFY_SITE_ID`, the App ID of the Netlify
+project, and `NETLIFY_AUTH_TOKEN`, a personal access token from Netlify. Both live in
+GitHub secrets and never in the repository; the Netlify project is not linked to Git.
+The site stays private in Netlify, and `@vtm/ui` and `@vtm/tokens` are not published to
+any registry.
+
+The project is created once from a machine, not from CI:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm storybook build
+pnpm exec netlify deploy --dir=apps/storybook/storybook-static
+```
+
+The first run asks for `netlify login`, offers to create a new site and writes the link
+state to `apps/storybook/.netlify/`, which is gitignored. After that, publishing happens
+only through the release workflow.
 
 ## Control contract
 

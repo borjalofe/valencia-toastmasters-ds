@@ -8,3 +8,6 @@ overrides:
 allowBuilds:
   esbuild: true
   msw: false
+  netlify-cli: false
+  sharp: false
+  unix-dgram: false

@@ -1,0 +1,41 @@
+name: Deploy Storybook
+
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-storybook
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Storybook build
+        run: pnpm storybook build
+
+      - name: Deploy to Netlify
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: pnpm exec netlify deploy --prod --dir=apps/storybook/storybook-static --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN" --message "release $RELEASE_TAG"

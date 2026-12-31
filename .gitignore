@@ -4,3 +4,6 @@ storybook-static
 playwright-report
 test-results
 coverage
+
+# Netlify CLI link state written by a local deploy
+.netlify
