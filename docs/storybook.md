@@ -52,8 +52,8 @@ already have a story and the checks that go with it.
 `release: types: [published]` and on nothing else: a merge to `main` deploys nothing.
 The job checks out the release tag, runs `pnpm install --frozen-lockfile` at the
 repository root, runs `pnpm storybook build` and uploads
-`apps/storybook/storybook-static` with `pnpm exec netlify deploy --prod`. The install
-has to run at the root because `apps/storybook` pulls `@vtm/tokens` and `@vtm/ui`
+`apps/storybook/storybook-static` with `pnpm --package=netlify-cli@23.15.1 dlx netlify deploy --prod`. The
+install has to run at the root because `apps/storybook` pulls `@vtm/tokens` and `@vtm/ui`
 through `workspace:*`.
 
 The job reads two repository secrets: `NETLIFY_SITE_ID`, the App ID of the Netlify
@@ -61,6 +61,10 @@ project, and `NETLIFY_AUTH_TOKEN`, a personal access token from Netlify. Both li
 GitHub secrets and never in the repository; the Netlify project is not linked to Git.
 The site stays private in Netlify, and `@vtm/ui` and `@vtm/tokens` are not published to
 any registry.
+
+The CLI is not a workspace dependency: the workflow and the local bootstrap both run the
+pinned `netlify-cli@23.15.1` through `pnpm dlx`, so its transitive advisories stay out of
+the repository install (ADR 0009).
 
 A step named `Check the Netlify values` runs before the install and the build: when either
 value is empty the job fails in that step with the `::error::` annotation `Missing
@@ -73,7 +77,7 @@ The project is created once from a machine, not from CI:
 ```bash
 pnpm install --frozen-lockfile
 pnpm storybook build
-pnpm exec netlify deploy --dir=apps/storybook/storybook-static
+pnpm --package=netlify-cli@23.15.1 dlx netlify deploy --dir=apps/storybook/storybook-static
 ```
 
 The first run asks for `netlify login`, offers to create a new site and writes the link
