@@ -70,6 +70,21 @@ export {
 
 import { colors } from "@vtm/tokens";
 
+export {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogOverlay,
+  AlertDialogPortal,
+  type AlertDialogProps,
+  AlertDialogTitle,
+  type AlertDialogTitleProps,
+  AlertDialogTrigger,
+} from "./components/alert-dialog";
 export { Button, type ButtonProps, buttonVariants } from "./components/button";
 export {
   ButtonGroup,

@@ -1,0 +1,5 @@
+- alertdialog "¿Dar de baja la inscripción?":
+  - heading "¿Dar de baja la inscripción?" [level=2]
+  - paragraph: La vacante se libera y no se puede recuperar desde esta pantalla.
+  - button "Conservar mi lugar"
+  - button "Dar de baja"
