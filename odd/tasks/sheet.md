@@ -21,13 +21,13 @@ Branch: `issue/44-sheet`, desde `main` en `dbd0ba7`. Documento de sesión: el is
 
 ## Tasks
 
-| Id  | Specs              | Ruta                                                                                  | Commit                                                                               |
-| --- | ------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| T1  | S1, S2, S6         | Componente `sheet.tsx`, export en `index.ts`, keyframes `vtm-sheet-*` en `tokens.css` | `4f4e91e`                                                                            |
-| T2  | S1, S4, S5, S7, S8 | `sheet.test.tsx` (9 tests) y `sheet.test-d.ts` (2 type tests)                         | `4f4e91e`                                                                            |
-| T3  | S9                 | `sheet.stories.tsx` (`Derecha`, `Izquierda`, `Inferior`, `Navegacion`)                | 2.º commit de la rama (`odd/tasks/sheet.md`, ver `git log -1 -- odd/tasks/sheet.md`) |
-| T4  | S3, S10, S11       | Specs de Playwright, `sheet.yml` y los cuatro goldens                                 | 2.º commit de la rama (`odd/tasks/sheet.md`, ver `git log -1 -- odd/tasks/sheet.md`) |
-| T5  | S12                | Fila en `docs/components.md` y este documento                                         | 2.º commit de la rama (`odd/tasks/sheet.md`, ver `git log -1 -- odd/tasks/sheet.md`) |
+| Id  | Specs              | Ruta                                                                                  | Commit                                                                     |
+| --- | ------------------ | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| T1  | S1, S2, S6         | Componente `sheet.tsx`, export en `index.ts`, keyframes `vtm-sheet-*` en `tokens.css` | `4f4e91e`                                                                  |
+| T2  | S1, S4, S5, S7, S8 | `sheet.test.tsx` (9 tests) y `sheet.test-d.ts` (2 type tests)                         | `4f4e91e`                                                                  |
+| T3  | S9                 | `sheet.stories.tsx` (`Derecha`, `Izquierda`, `Inferior`, `Navegacion`)                | `01fed83` (stories, Playwright, docs) y `fd3a722` (corrección de este log) |
+| T4  | S3, S10, S11       | Specs de Playwright, `sheet.yml` y los cuatro goldens                                 | `01fed83` (stories, Playwright, docs) y `fd3a722` (corrección de este log) |
+| T5  | S12                | Fila en `docs/components.md` y este documento                                         | `01fed83` (stories, Playwright, docs) y `fd3a722` (corrección de este log) |
 
 ## Log
 
@@ -40,5 +40,6 @@ Branch: `issue/44-sheet`, desde `main` en `dbd0ba7`. Documento de sesión: el is
 - **L7** (medidas reales, viewport 1280×720, tras la animación): `right` x=896 ancho 384 alto 720 (toca 1280); `left` x=0 ancho 384 alto 720; `bottom` y=497 alto 223 ancho 1280 (toca 720 y respeta `max-h-[80vh]`); `z-index` computado 1040/1040 en contenido y telón.
 - **L8** (desvío de validación): el issue propone `pnpm playwright test --project=visual tests/playwright/a11y/sheet.spec.ts`, pero el proyecto `visual` del repo selecciona `tests/playwright/visual/**`; los goldens viven en `tests/playwright/visual/sheet.spec.ts` y las mediciones de geometría quedaron en `tests/playwright/a11y/sheet.spec.ts`.
 - **L9** (checks locales): `pnpm tsc --noEmit` exit 0; `pnpm biome ci` exit 0 (305 archivos, 166 warnings, 1 info); `pnpm vitest run` 322 tests en verde (45 archivos); `pnpm --filter @vtm/storybook build` exit 0 con `overlays-sheet--derecha`, `--izquierda`, `--inferior` y `--navegacion` en `apps/storybook/storybook-static/index.json`.
-- **L10** (envío): dos commits en `issue/44-sheet`; PR abierto contra `main` con `Closes #44`.
-- L11 (slice): 661 líneas en `ec471bf` (componente, tokens, export y tests) y 427 en el segundo commit (stories, Playwright, snapshots, docs y este documento); total 1088 líneas en dos commits.
+- **L10** (envío): la rama `issue/44-sheet` lleva tres commits (`ec471bf`, `01fed83`, `fd3a722`); la PR se abre contra `main` con `Closes #44` después de la verificación independiente.
+- L11 (slice): 661 inserciones en `ec471bf` (componente, tokens, export y tests) y 428 en `01fed83` (stories, Playwright, snapshots, docs y este documento); total 1089 inserciones en dos commits de trabajo, más `fd3a722` que sólo corrige este log.
+- L12 (evidencia, tras el verificador): veredicto S1–S12 en MET; S1 y S2 con la nota de que `Sheet` y `SheetPortal` no renderizan nodo, así que los `data-slot` efectivos son ocho y no diez. El verificador reprodujo `sheet.test.tsx` 9/9, `tsc --noEmit` 0, `biome ci` 0 (300 archivos en el árbol limpio de la rama, 166 warnings, 1 info), `vitest run` 322/45, `storybook build` 0, `11 passed` en Docker con axe en 0, las medidas del bounding box y `--project=visual` sobre el spec de a11y como 0 tests por el desvío L8. Sus sondas quedaron como test: con sólo el trigger montado hay un único nodo `[data-slot^="sheet-"]`, así que el root y el portal no renderizan nada; `sheet.test.tsx` pasa a 10 tests. También se corrigieron L10, L11 y los hashes de T1–T5.

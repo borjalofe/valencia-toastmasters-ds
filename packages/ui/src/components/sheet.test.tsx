@@ -150,6 +150,14 @@ describe("Sheet", () => {
     ).not.toBeNull();
   });
 
+  it("renders no node for the root or the portal, so two of the ten parts carry no data-slot", () => {
+    render(<Panel />);
+
+    const nodos = document.querySelectorAll('[data-slot^="sheet-"]');
+    expect(nodos).toHaveLength(1);
+    expect(nodos[0]).toHaveAttribute("data-slot", "sheet-trigger");
+  });
+
   it("mounts the panel in a portal and anchors each side to its edge", async () => {
     const user = userEvent.setup();
 
