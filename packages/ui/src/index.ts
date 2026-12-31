@@ -71,6 +71,14 @@ export {
 import { colors } from "@vtm/tokens";
 
 export { Button, type ButtonProps, buttonVariants } from "./components/button";
+export {
+  ButtonGroup,
+  type ButtonGroupProps,
+  ButtonGroupSeparator,
+  type ButtonGroupSeparatorProps,
+  ButtonGroupText,
+  type ButtonGroupTextProps,
+} from "./components/button-group";
 export { Callout, type CalloutProps, calloutVariants } from "./components/callout";
 export { Checkbox, type CheckboxProps } from "./components/checkbox";
 export {
