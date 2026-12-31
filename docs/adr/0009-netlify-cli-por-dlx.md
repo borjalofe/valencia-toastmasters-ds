@@ -47,7 +47,9 @@ same checkout of the release tag, same `pnpm install --frozen-lockfile`, same
 
 ## Consequences
 
-- The full-tree audit is clean, and the lockfile shrinks by about 8000 lines.
+- The full-tree audit drops from 99 advisories to 3 moderate ones, all in `minimatch`
+  under `apps/storybook > shadcn > ts-morph` and development only; nothing high or
+  critical remains. The lockfile shrinks by about 8000 lines.
 - The release job downloads the CLI on every run, which adds a few seconds and needs the
   npm registry to be reachable during a release; a failed download fails the job before
   the deploy step, so no partial publish happens.
