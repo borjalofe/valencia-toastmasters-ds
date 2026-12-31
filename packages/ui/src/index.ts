@@ -82,6 +82,23 @@ export {
 export { Callout, type CalloutProps, calloutVariants } from "./components/callout";
 export { Checkbox, type CheckboxProps } from "./components/checkbox";
 export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  type DialogContentProps,
+  type DialogContentSize,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogOverlay,
+  DialogPortal,
+  type DialogProps,
+  DialogTitle,
+  type DialogTitleProps,
+  DialogTrigger,
+  dialogContentVariants,
+} from "./components/dialog";
+export {
   ExpanderList,
   type ExpanderListItem,
   type ExpanderListProps,

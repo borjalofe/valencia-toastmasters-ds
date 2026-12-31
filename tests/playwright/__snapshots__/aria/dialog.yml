@@ -1,0 +1,7 @@
+- dialog "Reservá tu lugar":
+  - button "Cerrar"
+  - heading "Reservá tu lugar" [level=2]
+  - paragraph: Confirmá tu asistencia al encuentro del jueves.
+  - button "Confirmar"
+  - link "Ver detalles del encuentro":
+    - /url: "#detalles"
