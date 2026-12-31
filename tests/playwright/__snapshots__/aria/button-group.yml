@@ -1,0 +1,6 @@
+- main:
+  - group "Acciones del formulario":
+    - button "Guardar"
+    - button "Cancelar"
+  - button "Aplicar"
+  - status: "Última acción: ninguna"
