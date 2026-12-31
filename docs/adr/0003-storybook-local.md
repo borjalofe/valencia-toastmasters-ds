@@ -1,6 +1,6 @@
 # ADR 0003: Storybook runs locally and is never published
 
-- Status: accepted
+- Status: superseded by `docs/adr/0008-storybook-publicado.md`
 - Date: 2026-12-18
 
 ## Context
@@ -20,6 +20,12 @@ The framework is `@storybook/nextjs-vite` (11.0.7) with `@storybook/addon-a11y` 
 `apps/storybook/.storybook/main.ts` adds the Tailwind v4 Vite plugin through `viteFinal`, and `apps/storybook` depends on `tailwindcss`, `@tailwindcss/vite` and `shadcn` so the `@import` and `@apply` in `@vtm/tokens/tokens.css` resolve during both dev and build.
 
 `apps/storybook/.storybook/preview.tsx` imports `@vtm/tokens/theme.css` and `@vtm/tokens/tokens.css`, declares the `theme` global with the `claro` and `oscuro` toolbar choices, and installs a decorator that wraps every story in a container carrying `data-theme="light"` or `data-theme="dark"`. The dark choice also adds the class `dark`, because the sheet selects its dark overrides with `.dark` and its `@custom-variant dark` matches `.dark *`; an attribute alone would flip no token value. The `a11y` parameters set `test: "error"` and restrict axe to the WCAG 2.0 and 2.1 A and AA tags, which include `wcag2aa`, so the Accessibility panel reports the same rule set for every story.
+
+## Superseded
+
+The rule that Storybook is never published no longer holds: ADR 0008 publishes the
+static build to Netlify on every release. Everything else here, the framework, the
+Tailwind pipeline and the theme decorator, still stands.
 
 ## Rejected alternatives
 

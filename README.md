@@ -21,7 +21,7 @@ Run the documentation app:
 pnpm storybook
 ```
 
-Storybook serves on http://localhost:6006 from `apps/storybook` and runs only locally. `pnpm storybook build` writes the static build to `apps/storybook/storybook-static`, which is gitignored and never published; CI builds it to prove the configuration compiles. The `Tema` toolbar switches every story between `claro` and `oscuro`, and the Accessibility panel runs axe-core with the WCAG A and AA tags. The control contract for reviewers and the addon decision are in `docs/storybook.md` and `docs/adr/0003-storybook-local.md`.
+Storybook serves on http://localhost:6006 from `apps/storybook`. `pnpm storybook build` writes the static build to `apps/storybook/storybook-static`, which is gitignored; CI builds it to prove the configuration compiles, and a published release deploys it to Netlify as the internal review catalog (`docs/adr/0008-storybook-publicado.md`). The `Tema` toolbar switches every story between `claro` and `oscuro`, and the Accessibility panel runs axe-core with the WCAG A and AA tags. The control contract for reviewers and the addon decision are in `docs/storybook.md` and `docs/adr/0003-storybook-local.md`.
 
 Run the test suite:
 
