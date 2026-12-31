@@ -479,3 +479,48 @@
     }
   }
 }
+
+/* --------------------------------------------------------------------------
+   6. Motion: overlays (M5)
+   -------------------------------------------------------------------------- */
+/* El reset de `prefers-reduced-motion` de la capa base deja estas animaciones
+   en 0.01 ms, y las clases de Dialog además llevan `motion-reduce:animate-none`. */
+@keyframes vtm-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vtm-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vtm-dialog-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes vtm-dialog-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
