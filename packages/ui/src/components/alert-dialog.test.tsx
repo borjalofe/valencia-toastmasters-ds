@@ -155,6 +155,20 @@ describe("AlertDialog", () => {
     ).not.toBeNull();
   });
 
+  it("renders no node for the root or the portal, so two of the eleven parts carry no data-slot", () => {
+    render(
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <Button>Dar de baja la inscripción</Button>
+        </AlertDialogTrigger>
+      </AlertDialog>,
+    );
+
+    const nodos = document.querySelectorAll('[data-slot^="alert-dialog-"]');
+    expect(nodos).toHaveLength(1);
+    expect(nodos[0]).toHaveAttribute("data-slot", "alert-dialog-trigger");
+  });
+
   it("mounts the content in a portal and focuses cancel before the action", async () => {
     const user = userEvent.setup();
     const { container } = render(<Confirmacion />);
