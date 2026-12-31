@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import * as ui from "../index";
 import { Button } from "./button";
 import {
   Dialog,
@@ -62,6 +63,19 @@ function Controlado({ onOpenChange }: ControladoProps) {
     </Dialog>
   );
 }
+
+const PARTES = [
+  "Dialog",
+  "DialogTrigger",
+  "DialogPortal",
+  "DialogOverlay",
+  "DialogContent",
+  "DialogHeader",
+  "DialogFooter",
+  "DialogTitle",
+  "DialogDescription",
+  "DialogClose",
+] as const;
 
 describe("Dialog", () => {
   it("exports the ten parts and stamps data-slot on the eight that render DOM", () => {
@@ -241,5 +255,30 @@ describe("Dialog", () => {
     // (document.body), no en el contenedor de render: se audita baseElement.
     const container = baseElement;
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("re-exports the ten parts from the package barrel", () => {
+    for (const parte of PARTES) {
+      expect(ui).toHaveProperty(parte);
+    }
+  });
+
+  it("lets the caller override aria-modal on the content", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button>Abrir diálogo</Button>
+        </DialogTrigger>
+        <DialogContent aria-modal={false}>
+          <DialogHeader>
+            <DialogTitle>Reservá tu lugar</DialogTitle>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Abrir diálogo" }));
+    expect(await screen.findByRole("dialog")).toHaveAttribute("aria-modal", "false");
   });
 });
