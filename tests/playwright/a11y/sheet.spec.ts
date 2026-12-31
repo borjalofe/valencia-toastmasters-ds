@@ -68,6 +68,12 @@ for (const lado of LADOS) {
     await expect(panel).toBeVisible();
     await expect(panel).toHaveAttribute("data-side", lado.side);
 
+    // La entrada desliza el panel desde su borde: la caja se mide cuando la
+    // animación terminó y `translate` vuelve a `none`, que es la posición base.
+    await expect
+      .poll(async () => panel.evaluate((el) => getComputedStyle(el).translate))
+      .toBe("none");
+
     const caja = await panel.boundingBox();
     const viewport = page.viewportSize();
     expect(caja).not.toBeNull();
