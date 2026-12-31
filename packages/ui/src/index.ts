@@ -201,6 +201,23 @@ export {
   SelectTrigger,
   SelectValue,
 } from "./components/select";
+export {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  type SheetContentProps,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetOverlay,
+  SheetPortal,
+  type SheetProps,
+  type SheetSide,
+  SheetTitle,
+  type SheetTitleProps,
+  SheetTrigger,
+  sheetContentVariants,
+} from "./components/sheet";
 export { StatBlock, type StatBlockProps, type StatBlockStat } from "./components/stat-block";
 export { Textarea, type TextareaProps } from "./components/textarea";
 export { Toggle, type ToggleProps, toggleVariants } from "./components/toggle";

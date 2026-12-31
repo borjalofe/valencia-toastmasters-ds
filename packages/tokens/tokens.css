@@ -524,3 +524,83 @@
     scale: 0.97;
   }
 }
+
+/* --------------------------------------------------------------------------
+   7. Motion: sheets (M5)
+
+   El panel entra desde su borde y sale por el mismo lado. Se anima `translate`
+   y no `transform` para no pisar el centrado ni el `scale` de otros overlays,
+   y las clases de Sheet llevan `motion-reduce:animate-none` además del reset
+   de la capa base.
+   -------------------------------------------------------------------------- */
+@keyframes vtm-sheet-in-right {
+  from {
+    translate: 100% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes vtm-sheet-out-right {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 100% 0;
+  }
+}
+
+@keyframes vtm-sheet-in-left {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes vtm-sheet-out-left {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -100% 0;
+  }
+}
+
+@keyframes vtm-sheet-in-top {
+  from {
+    translate: 0 -100%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes vtm-sheet-out-top {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -100%;
+  }
+}
+
+@keyframes vtm-sheet-in-bottom {
+  from {
+    translate: 0 100%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes vtm-sheet-out-bottom {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 100%;
+  }
+}
