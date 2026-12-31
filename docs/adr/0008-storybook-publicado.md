@@ -3,6 +3,7 @@
 - Status: accepted
 - Date: 2026-12-27
 - Supersedes: `docs/adr/0003-storybook-local.md`
+- Amended by: `docs/adr/0009-netlify-cli-por-dlx.md` (the devDependency paragraph)
 
 ## Context
 

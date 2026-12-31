@@ -55,4 +55,4 @@ jobs:
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: pnpm exec netlify deploy --prod --dir=apps/storybook/storybook-static --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN" --message "release $RELEASE_TAG"
+        run: pnpm --package=netlify-cli@23.15.1 dlx netlify deploy --prod --dir=apps/storybook/storybook-static --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN" --message "release $RELEASE_TAG"

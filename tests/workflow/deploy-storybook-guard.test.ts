@@ -60,7 +60,7 @@ test("S2: the guard exits 0 with both values and the deploy command is unchanged
   expect(result.status).toBe(0);
   expect(result.stdout).toBe("");
   expect(workflow).toContain(
-    'run: pnpm exec netlify deploy --prod --dir=apps/storybook/storybook-static --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN" --message "release $RELEASE_TAG"',
+    'run: pnpm --package=netlify-cli@23.15.1 dlx netlify deploy --prod --dir=apps/storybook/storybook-static --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN" --message "release $RELEASE_TAG"',
   );
 });
 
