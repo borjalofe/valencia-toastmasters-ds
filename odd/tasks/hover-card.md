@@ -34,14 +34,14 @@ S13. AC11: `docs/components.md` tiene la fila de `hover-card` con `@radix-ui/rea
 
 ## Tasks
 
-| ID  | Specs           | Entrega                                                                               | Commit |
-| --- | --------------- | ------------------------------------------------------------------------------------- | ------ |
-| T1  | S1–S3           | `hover-card.tsx`, dependencia `@radix-ui/react-hover-card`, export en `index.ts`      | pend.  |
-| T2  | S4–S9           | `hover-card.test.tsx` con retardos, foco, enfocables, `Escape`, texto duplicado y axe | pend.  |
-| T3  | S10             | `hover-card.stories.tsx` (`Default`, `ConTextoDuplicado`, `LadoDerecho`)              | pend.  |
-| T4  | S6, S8, S11–S12 | Specs de Playwright, `hover-card.yml` y los dos goldens                               | pend.  |
-| T5  | S13             | Fila en `docs/components.md`                                                          | pend.  |
-| T6  | S1–S13          | Verificación independiente, PR y cierre del issue                                     | pend.  |
+| ID  | Specs           | Entrega                                                                               | Commit    |
+| --- | --------------- | ------------------------------------------------------------------------------------- | --------- |
+| T1  | S1–S3           | `hover-card.tsx`, dependencia `@radix-ui/react-hover-card`, export en `index.ts`      | `66da245` |
+| T2  | S4–S9           | `hover-card.test.tsx` con retardos, foco, enfocables, `Escape`, texto duplicado y axe | `66da245` |
+| T3  | S10             | `hover-card.stories.tsx` (`Default`, `ConTextoDuplicado`, `LadoDerecho`)              | `34f759b` |
+| T4  | S6, S8, S11–S12 | Specs de Playwright, `hover-card.yml` y los dos goldens                               | `34f759b` |
+| T5  | S13             | Fila en `docs/components.md`                                                          | `34f759b` |
+| T6  | S1–S13          | Verificación independiente, PR y cierre del issue                                     | pend.     |
 
 ## Log
 
@@ -56,3 +56,4 @@ S13. AC11: `docs/components.md` tiene la fila de `hover-card` con `@radix-ui/rea
 - **L9** (ids de story): Storybook deriva `overlays-hovercard--default` de `Overlays/HoverCard` (sin guion entre `hover` y `card`), no `overlays-hover-card--default`; la primera corrida de Playwright falló con «element(s) not found» y se corrigieron los tres specs.
 - **L10** (tamaño de la porción): 529 líneas cambiadas en 2 commits, por encima de las ~400 de una porción cómoda; la entrega es una sola PR porque los commits son la unidad componente/tests y stories/specs/docs del mismo comportamiento, con los goldens visuales como evidencia de revisión.
 - **L11** (pre-commit): la primera pasada del hook falló en vitest por dos timeouts de 5 s ajenos al cambio (`radio-group.test.tsx` y `select.test.tsx` con 5,5 s); el reintento con el mismo mensaje pasó con 343 tests verdes.
+- **L12** (verificación independiente): `gentle-ai-verify` sobre el head `e8b4be6` dio S1–S13 cumplidos, sin defectos causados por el cambio, con `pnpm vitest run` en 349 tests y 50 archivos y los dos goldens comparados en Docker; la única observación fue que la tabla de tareas seguía en `pend.`, corregida en este commit. `--popover-foreground` se aplica en la composición de la story y no dentro de `hover-card.tsx`, como registra L5.
