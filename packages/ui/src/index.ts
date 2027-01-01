@@ -164,6 +164,11 @@ export {
   type FormProps,
 } from "./components/form";
 export { HeroBanner, type HeroBannerProps } from "./components/hero-banner";
+export {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "./components/hover-card";
 export { Input, type InputProps } from "./components/input";
 export {
   InputGroup,
