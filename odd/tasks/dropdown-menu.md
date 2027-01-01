@@ -36,14 +36,14 @@ S14. AC12: «`docs/components.md` tiene la fila de `dropdown-menu` con `@radix-u
 
 ## Tasks
 
-| ID  | Specs   | Entrega                                                                                              | Commit |
-| --- | ------- | ---------------------------------------------------------------------------------------------------- | ------ |
-| T1  | S1–S3   | `dropdown-menu.tsx`, dependencia `@radix-ui/react-dropdown-menu`, export en `index.ts`               | pend.  |
-| T2  | S4–S10  | `dropdown-menu.test.tsx` con apertura, ciclo, typeahead, activación, submenú, casillas y axe         | pend.  |
-| T3  | S11     | `dropdown-menu.stories.tsx` (`Default`, `ConSubmenu`, `ConCasillas`, `ConRadiogrupo`, `Destructivo`) | pend.  |
-| T4  | S12–S13 | Specs de Playwright, snapshot ARIA y los cuatro goldens                                              | pend.  |
-| T5  | S14     | Fila en `docs/components.md`                                                                         | pend.  |
-| T6  | S1–S14  | Verificación independiente, PR y cierre del issue                                                    | pend.  |
+| ID  | Specs   | Entrega                                                                                              | Commit    |
+| --- | ------- | ---------------------------------------------------------------------------------------------------- | --------- |
+| T1  | S1–S3   | `dropdown-menu.tsx`, dependencia `@radix-ui/react-dropdown-menu`, export en `index.ts`               | `c25a5e4` |
+| T2  | S4–S10  | `dropdown-menu.test.tsx` con apertura, ciclo, typeahead, activación, submenú, casillas y axe         | `c25a5e4` |
+| T3  | S11     | `dropdown-menu.stories.tsx` (`Default`, `ConSubmenu`, `ConCasillas`, `ConRadiogrupo`, `Destructivo`) | `3e8151a` |
+| T4  | S12–S13 | Specs de Playwright, snapshot ARIA y los cuatro goldens                                              | `3e8151a` |
+| T5  | S14     | Fila en `docs/components.md`                                                                         | `3e8151a` |
+| T6  | S1–S14  | Verificación independiente, PR y cierre del issue                                                    | pend.     |
 
 ## Log
 
@@ -57,3 +57,4 @@ S14. AC12: «`docs/components.md` tiene la fila de `dropdown-menu` con `@radix-u
 - **L8** (stories, S11): `pnpm --filter @vtm/storybook build` deja las entradas `overlays-dropdownmenu--{docs,default,con-submenu,con-casillas,con-radiogrupo,destructivo}`. Además de las props del issue, la story expone `modal` (`control: "boolean"`, `true` por defecto), que es la prop de Radix Root que decide si el resto de la página queda en `aria-hidden` mientras el menú está abierto.
 - **L9** (axe modal, S12): con el menú modal abierto, Radix pone `aria-hidden="true"` en `#storybook-root` y deja el trigger y el botón siguiente enfocables; axe marca `aria-hidden-focus` porque el `role="menu"` no lleva `aria-modal` (a diferencia de un diálogo, donde axe sí considera el fondo no tabbable). El spec corre axe con el menú abierto y `modal:false`, donde el resto de la página sigue expuesto, y un test aparte comprueba que en el modo por defecto `#storybook-root` queda con `aria-hidden="true"`. `modal` sigue con el valor por defecto de Radix.
 - **L10** (Playwright, S12–S13): `a11y` 5 passed, `keyboard` 1 passed y `visual` 4 passed en Docker con `.tmp-pw-overlay.config.ts`; axe con `violations: 0`; snapshot ARIA `tests/playwright/__snapshots__/aria/dropdown-menu.yml` y goldens `dropdown-menu-default-light.png`, `dropdown-menu-default-dark.png`, `dropdown-menu-submenu-light.png` y `dropdown-menu-destructive-light.png`. `git status` quedó sin `.tmp-pw-overlay.config.ts` ni `.tmp-pw-out`.
+- **L11** (porción): dos commits de trabajo, 1.244 líneas autoradas contando lockfile excluido; el corte cae en `3e8151a` (componente, dependencia, unit tests y este documento en `c25a5e4`; stories, Playwright, goldens y fila de docs en `3e8151a`). Se entrega en una sola PR.
