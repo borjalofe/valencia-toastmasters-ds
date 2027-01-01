@@ -1,0 +1,10 @@
+- dialog "Filtros del directorio":
+  - button "Cerrar"
+  - heading "Filtros del directorio" [level=2]
+  - paragraph: Elegí qué socios y socias querés ver en la lista del club.
+  - list:
+    - listitem: Socios y socias con membresía vigente
+    - listitem: Socios y socias en período de prueba
+    - listitem: Invitados con reserva confirmada
+  - button "Descartar"
+  - button "Guardar filtros"
