@@ -114,6 +114,22 @@ export {
   dialogContentVariants,
 } from "./components/dialog";
 export {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  type DrawerContentProps,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHandle,
+  DrawerHeader,
+  DrawerOverlay,
+  DrawerPortal,
+  type DrawerProps,
+  DrawerTitle,
+  type DrawerTitleProps,
+  DrawerTrigger,
+} from "./components/drawer";
+export {
   ExpanderList,
   type ExpanderListItem,
   type ExpanderListProps,
