@@ -247,4 +247,13 @@ export {
 export function brandColor(): string {
   return colors.brand;
 }
+export {
+  Popover,
+  PopoverAnchor,
+  PopoverClose,
+  PopoverContent,
+  type PopoverContentProps,
+  type PopoverProps,
+  PopoverTrigger,
+} from "./components/popover";
 export { Switch, type SwitchProps } from "./components/switch";

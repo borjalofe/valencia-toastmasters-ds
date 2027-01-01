@@ -349,5 +349,7 @@ describe("Sheet", () => {
       document.body.innerHTML = "";
       document.head.innerHTML = "";
     }
-  });
+    // Cuatro auditorías de axe sobre el portal, en serie: con la suite completa
+    // en paralelo el caso pasa de los 5 s por defecto.
+  }, 30_000);
 });
