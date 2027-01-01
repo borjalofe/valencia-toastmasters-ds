@@ -36,11 +36,11 @@ S13. AC11: `docs/components.md` tiene la fila de `popover` con `@radix-ui/react-
 
 | ID  | Specs                | Entrega                                                                                | Commit    |
 | --- | -------------------- | -------------------------------------------------------------------------------------- | --------- |
-| T1  | S1–S3                | `popover.tsx`, dependencia `@radix-ui/react-popover`, export en `index.ts`             | `2c1c0d1` |
-| T2  | S3, S4, S6, S9       | `popover.test.tsx` con exportaciones, portal, `aria-labelledby`, descarte y axe        | `2c1c0d1` |
-| T3  | S10                  | `popover.stories.tsx` (`Default`, `AlineadoAlFinal`, `CercaDelBorde`, `ConFormulario`) | `683df64` |
-| T4  | S5, S7, S8, S11, S12 | Specs de Playwright, `popover.yml` y los tres goldens                                  | `683df64` |
-| T5  | S13                  | Fila en `docs/components.md`                                                           | `683df64` |
+| T1  | S1–S3                | `popover.tsx`, dependencia `@radix-ui/react-popover`, export en `index.ts`             | `a3875fa` |
+| T2  | S3, S4, S6, S9       | `popover.test.tsx` con exportaciones, portal, `aria-labelledby`, descarte y axe        | `a3875fa` |
+| T3  | S10                  | `popover.stories.tsx` (`Default`, `AlineadoAlFinal`, `CercaDelBorde`, `ConFormulario`) | `a20b47d` |
+| T4  | S5, S7, S8, S11, S12 | Specs de Playwright, `popover.yml` y los tres goldens                                  | `a20b47d` |
+| T5  | S13                  | Fila en `docs/components.md`                                                           | `a20b47d` |
 | T6  | S1–S13               | Verificación independiente, PR y cierre del issue                                      | en curso  |
 
 ## Log
@@ -54,4 +54,4 @@ S13. AC11: `docs/components.md` tiene la fila de `popover` con `@radix-ui/react-
 - **L7** (loop de Playwright en Docker, `mcr.microsoft.com/playwright:v1.66.1-noble`): con la config temporaria `.tmp-pw-overlay.config.ts` que sirve `apps/storybook/storybook-static` en 6007, `--project=a11y --project=keyboard` dio **6 passed (7.7s)** con axe sin violaciones, `data-side` en bottom y left, la capa 1000, las cajas de bottom y right contra el trigger y el caso `CercaDelBorde` dentro del viewport; escribió `tests/playwright/__snapshots__/aria/popover.yml` (207 B). `--project=visual` dio **3 passed (3.5s)** y escribió `popover-default-light.png` (16933 B), `popover-default-dark.png` (17008 B) y `popover-izquierda-light.png` (17196 B). La config temporaria y `.tmp-pw-out` se borraron después.
 - **L8** (desvío corregido): en la primera corrida `side=left` se invirtió a `data-side="right"` porque el trigger, pegado al borde izquierdo, no tenía 288 px libres a la izquierda y floating-ui aplicó colisión. Las stories ahora centran el trigger con `justifyContent: center`, así `side="left"` se sostiene y el golden `popover-izquierda-light.png` muestra el contenido a la izquierda de verdad.
 - **L9** (checks locales): `pnpm tsc --noEmit` sin errores; `pnpm vitest run` 329 tests en 46 archivos con `Type Errors no errors`; `pnpm --filter @vtm/storybook build` exit 0 con `overlays-popover--default`, `--alineado-al-final`, `--cerca-del-borde` y `--con-formulario`.
-- **L10** (corte de entrega): dos commits, `2c1c0d1` (componente, dependencia, export y tests unitarios) y `683df64` (stories, specs de Playwright, snapshots, fila de docs y este documento). 700 líneas cambiadas en la rama: el corte queda acá y la PR #167 se entrega como una sola unidad revisable porque el componente y su contrato de historias no se pueden revisar por separado.
+- **L10** (corte de entrega): dos commits, `a3875fa` (componente, dependencia, export y tests unitarios) y `a20b47d` (stories, specs de Playwright, snapshots, fila de docs y este documento). 700 líneas cambiadas en la rama: el corte queda acá y la PR #167 se entrega como una sola unidad revisable porque el componente y su contrato de historias no se pueden revisar por separado.
