@@ -1,0 +1,6 @@
+- main:
+  - link "Socia del mes":
+    - /url: "#socia-del-mes"
+  - button "Siguiente parada"
+- paragraph: Socia del mes
+- paragraph: Coordina el cronometraje de la reunión del primer jueves y avisa cuando el discurso pasa de los siete minutos.
