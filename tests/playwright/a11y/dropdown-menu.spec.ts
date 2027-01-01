@@ -58,6 +58,25 @@ test("the DropdownMenu content sits on the 1000 layer under the trigger", async 
   expect(cajaContenido.y).toBeCloseTo(cajaTrigger.y + cajaTrigger.height + 4, 0);
 });
 
+test("the disabled item paints its text with --muted-foreground", async ({ page }) => {
+  await page.goto(storyUrl("overlays-dropdownmenu--default", "defaultOpen:true"));
+
+  await expect(page.getByRole("menu")).toBeVisible();
+  const archivar = page.getByRole("menuitem", { name: "Archivar" });
+  await expect(archivar).toHaveAttribute("aria-disabled", "true");
+
+  // El texto usa el token, no un color literal.
+  const muted = await page.evaluate(() => {
+    const sonda = document.createElement("div");
+    sonda.style.color = "var(--muted-foreground)";
+    document.body.append(sonda);
+    const valor = getComputedStyle(sonda).color;
+    sonda.remove();
+    return valor;
+  });
+  await expect(archivar).toHaveCSS("color", muted);
+});
+
 test("the destructive item paints its highlight with --destructive and --destructive-foreground", async ({
   page,
 }) => {

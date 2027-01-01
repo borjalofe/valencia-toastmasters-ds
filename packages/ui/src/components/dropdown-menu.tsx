@@ -21,6 +21,7 @@ const itemVariants = cva(
   [
     "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5",
     "text-sm outline-hidden data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+    "data-[disabled]:text-muted-foreground",
     "data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
     "[&_svg]:size-4 [&_svg]:shrink-0",
   ].join(" "),
@@ -189,7 +190,10 @@ export function DropdownMenuRadioItem({
         event.preventDefault();
       }}
     >
-      <span className="absolute left-2 flex size-3.5 items-center justify-center">
+      <span
+        className="absolute left-2 flex size-3.5 items-center justify-center"
+        data-slot="dropdown-menu-item-indicator"
+      >
         <DropdownMenuPrimitive.ItemIndicator>
           <Circle className="size-2 fill-current" aria-hidden="true" />
         </DropdownMenuPrimitive.ItemIndicator>

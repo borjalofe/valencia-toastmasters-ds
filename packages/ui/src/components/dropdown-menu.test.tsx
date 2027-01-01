@@ -86,6 +86,7 @@ function Menu({
                   <DropdownMenuItem>Por enlace</DropdownMenuItem>
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
+              <DropdownMenuItem disabled>Archivar</DropdownMenuItem>
             </>
           ) : null}
           <DropdownMenuItem variant={variant}>Descartar</DropdownMenuItem>
@@ -294,6 +295,16 @@ describe("DropdownMenu", () => {
     await user.keyboard("{End}");
     await enfocado("Descartar");
     expect(descartar).toHaveAttribute("data-highlighted");
+  });
+
+  it("el ítem deshabilitado pinta el texto con --muted-foreground", async () => {
+    const user = userEvent.setup();
+    render(<Menu completo />);
+    await abrirConTeclado(user, "{Enter}");
+
+    const archivar = screen.getByRole("menuitem", { name: "Archivar" });
+    expect(archivar).toHaveAttribute("aria-disabled", "true");
+    expect(archivar.className).toContain("data-[disabled]:text-muted-foreground");
   });
 
   it("no tiene violaciones de axe con el menú abierto", async () => {
