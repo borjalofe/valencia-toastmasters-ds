@@ -1,0 +1,6 @@
+- main:
+  - button "Abrir filtros" [expanded]
+  - button "Siguiente parada"
+- dialog "Abrir filtros":
+  - paragraph: El popover contiene controles y se abre con click o con el teclado.
+  - button "Descartar"
