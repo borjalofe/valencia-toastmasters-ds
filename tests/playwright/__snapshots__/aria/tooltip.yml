@@ -1,0 +1,4 @@
+- main:
+  - button "Copiar enlace"
+  - button "Siguiente parada"
+- tooltip "Copia la dirección de esta reunión"

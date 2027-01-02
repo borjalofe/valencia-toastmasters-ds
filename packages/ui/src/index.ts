@@ -248,6 +248,12 @@ export {
   type ToggleGroupItemProps,
   type ToggleGroupProps,
 } from "./components/toggle-group";
+export {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "./components/tooltip";
 
 export function brandColor(): string {
   return colors.brand;
