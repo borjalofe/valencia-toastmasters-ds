@@ -1,0 +1,8 @@
+- menu "Acciones de la reunión":
+  - text: Reunión del martes
+  - group:
+    - menuitem "Editar Ctrl+E"
+    - menuitem "Duplicar"
+    - menuitem "Archivar" [disabled]
+  - separator
+  - menuitem "Eliminar"
